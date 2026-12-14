@@ -117,8 +117,50 @@
   .hero .eyebrow{color:var(--mint)}
   .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,5rem);align-items:center;position:relative}
   .hero .lede{color:#aabdd6;margin-top:1.5rem}
+  /* Logo vivant — dessin inchangé, lettres et pixels sur deux calques.
+     Uniquement transform et opacity ; en pause hors écran ou onglet masqué. */
   .hero-mark{position:relative;display:grid;place-items:center}
-  .hero-mark svg{width:min(78%,330px);height:auto;filter:drop-shadow(0 24px 60px rgba(23,149,201,.35))}
+  .hero-mark>*{grid-area:1/1}
+  .hm-halo{position:absolute;left:50%;top:50%;translate:-50% -41%;width:min(72%,300px);aspect-ratio:1;border-radius:50%;opacity:.85;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(23,149,201,.34),rgba(42,210,197,.1) 62%,transparent);
+    animation:hmBreath 7s ease-in-out infinite alternate;will-change:transform,opacity}
+  @keyframes hmBreath{from{transform:scale(.9);opacity:.6}to{transform:scale(1.06);opacity:1}}
+  .hm-amb{position:absolute;inset:0;pointer-events:none;animation:hmFade .6s 1s both}
+  @keyframes hmFade{from{opacity:0}}
+  .hm-logo{position:relative;width:min(78%,330px);aspect-ratio:134/104}
+  .hm-logo svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+  .hm-w,.hm-st,.hm-x,.hm-sh{transform-box:fill-box}
+  /* entrée : les lettres se dessinent (masques en rotation), les pixels arrivent de la droite */
+  .hm-gh{opacity:0;animation:hmGhost 1.5s both}
+  @keyframes hmGhost{0%,80%{opacity:.25}}
+  .hm-w{transform-origin:50% 0;animation:hmRot .45s var(--d) var(--e) both}
+  @keyframes hmRot{from{transform:rotate(var(--r0))}}
+  .hm-c1{transform:rotate(-205deg);--r0:-25deg;--d:.2s;--e:cubic-bezier(.4,0,1,1)}
+  .hm-c2{transform:rotate(-335deg);--r0:-200deg;--d:.65s;--e:cubic-bezier(0,0,.4,1)}
+  .hm-d1{transform:rotate(-90deg);--r0:-270deg;--d:.72s;--e:cubic-bezier(.4,0,.2,1);animation-duration:.5s}
+  .hm-st{transform-origin:50% 0;animation:hmStem .3s .5s cubic-bezier(.3,0,.2,1) both}
+  @keyframes hmStem{from{transform:scaleY(0)}}
+  .hm-x{transform-origin:50% 50%;animation:hmPx 1.25s var(--d) cubic-bezier(.2,.75,.3,1) both}
+  @keyframes hmPx{
+    0%{opacity:0;transform:translateX(64px) scaleX(2.6)}
+    38%{opacity:var(--o,1);transform:translateX(-2px)}
+    52%{transform:none}
+    78%{transform:translateY(-4px)}
+    100%{opacity:var(--o,1);transform:none}}
+  /* reflet : un passage doux toutes les 9 s */
+  .hm-sh{transform-origin:50% 50%;transform:rotate(18deg);animation:hmShine 9s -5.6s ease-in-out infinite}
+  @keyframes hmShine{0%,86%{transform:translateX(0) rotate(18deg)}100%{transform:translateX(210px) rotate(18deg)}}
+  /* pointeur (ordinateur) : inclinaison + profondeur, pixels plus mobiles que les lettres */
+  .hm-logo{transform:perspective(700px) rotateY(calc(var(--mx,0)*8deg)) rotateX(calc(var(--my,0)*-8deg))}
+  .hm-l{transform:translate(calc(var(--mx,0)*3px),calc(var(--my,0)*3px))}
+  .hm-p{transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*10px))}
+  .hm-amb{transform:translate(calc(var(--mx,0)*18px),calc(var(--my,0)*18px))}
+  .hm-logo,.hm-l,.hm-p,.hm-amb{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+  .hero-mark.hm-off *{animation-play-state:paused!important}
+  @media (prefers-reduced-motion: reduce){
+    .hero-mark *{animation:none!important;transition:none!important}
+    .hm-logo,.hm-l,.hm-p,.hm-amb{transform:none!important}
+  }
   /* pluie de pixels d'ambiance */
   .px{position:absolute;border-radius:3px;background:var(--grad);opacity:.5;animation:float 7s ease-in-out infinite}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
@@ -355,7 +397,8 @@
   @media (max-width:880px){
     .hero-grid{grid-template-columns:1fr;gap:3rem}
     .hero-mark{order:-1}
-    .hero-mark svg{width:min(52%,220px)}
+    .hm-logo{width:min(52%,220px)}
+    .hm-halo{width:min(48%,200px)}
     .two-col{grid-template-columns:1fr}
     .features{grid-template-columns:1fr}
     .deploy-panel{grid-template-columns:1fr;padding:1.9rem 1.4rem}
@@ -427,32 +470,62 @@
       </div>
 
       <div class="hero-mark" aria-hidden="true">
+        <span class="hm-halo"></span>
         <!-- pixels d'ambiance -->
-        <span class="px" style="width:14px;height:14px;top:6%;right:14%;animation-delay:0s"></span>
-        <span class="px" style="width:9px;height:9px;top:16%;right:6%;opacity:.35;animation-delay:1.2s"></span>
-        <span class="px" style="width:7px;height:7px;top:2%;right:30%;opacity:.3;animation-delay:2.4s"></span>
-        <span class="px" style="width:10px;height:10px;bottom:10%;left:8%;opacity:.25;animation-delay:1.8s"></span>
-        <span class="px" style="width:6px;height:6px;bottom:22%;left:18%;opacity:.2;animation-delay:.6s"></span>
-        <!-- logo-symbole.svg (inline) -->
-        <svg viewBox="0 0 134 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogramme Caribbean Digital">
-          <defs>
-            <linearGradient id="hgC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#16406f"/><stop offset="1" stop-color="#2f9ad2"/></linearGradient>
-            <linearGradient id="hgD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d64ab"/><stop offset="1" stop-color="#46b9e6"/></linearGradient>
-            <linearGradient id="hgP" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9ad2"/><stop offset="1" stop-color="#3fdc9a"/></linearGradient>
-            <mask id="hcut" maskUnits="userSpaceOnUse" x="-20" y="-20" width="184" height="150">
-              <rect x="-20" y="-20" width="184" height="150" fill="#fff"/>
-              <path d="M 62 28 L 62 84 M 62 28 L 80 28 A 26 26 0 0 1 106 54 L 106 58 A 26 26 0 0 1 80 84 L 62 84" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-            </mask>
-          </defs>
-          <path d="M 64 28 L 42 28 A 24 24 0 0 0 18 52 L 18 60 A 24 24 0 0 0 42 84 L 64 84" fill="none" stroke="url(#hgC)" stroke-width="15" stroke-linecap="round" mask="url(#hcut)"/>
-          <path d="M 62 28 L 62 84 M 62 28 L 80 28 A 26 26 0 0 1 106 54 L 106 58 A 26 26 0 0 1 80 84 L 62 84" fill="none" stroke="url(#hgD)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="92" y="10" width="9" height="9" rx="1.6" fill="url(#hgP)"/>
-          <rect x="104" y="3" width="7.5" height="7.5" rx="1.4" fill="url(#hgP)" opacity=".95"/>
-          <rect x="103" y="16" width="5.5" height="5.5" rx="1.1" fill="url(#hgP)" opacity=".85"/>
-          <rect x="115" y="9" width="6" height="6" rx="1.2" fill="url(#hgP)" opacity=".8"/>
-          <rect x="116" y="0" width="5" height="5" rx="1" fill="url(#hgP)" opacity=".7"/>
-          <rect x="126" y="5" width="4" height="4" rx=".8" fill="url(#hgP)" opacity=".55"/>
-        </svg>
+        <div class="hm-amb">
+          <span class="px" style="width:14px;height:14px;top:6%;right:14%;animation-delay:0s"></span>
+          <span class="px" style="width:9px;height:9px;top:16%;right:6%;opacity:.35;animation-delay:1.2s"></span>
+          <span class="px" style="width:7px;height:7px;top:2%;right:30%;opacity:.3;animation-delay:2.4s"></span>
+          <span class="px" style="width:10px;height:10px;bottom:10%;left:8%;opacity:.25;animation-delay:1.8s"></span>
+          <span class="px" style="width:6px;height:6px;bottom:22%;left:18%;opacity:.2;animation-delay:.6s"></span>
+        </div>
+        <!-- logo-symbole.svg (inline), en deux calques : lettres, puis pixels -->
+        <div class="hm-logo">
+          <svg class="hm-l" viewBox="0 0 134 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogramme Caribbean Digital">
+            <defs>
+              <linearGradient id="hgC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#16406f"/><stop offset="1" stop-color="#2f9ad2"/></linearGradient>
+              <linearGradient id="hgD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d64ab"/><stop offset="1" stop-color="#46b9e6"/></linearGradient>
+              <mask id="hcut" maskUnits="userSpaceOnUse" x="-20" y="-20" width="184" height="150">
+                <rect x="-20" y="-20" width="184" height="150" fill="#fff"/>
+                <path d="M 62 28 L 62 84 M 62 28 L 80 28 A 26 26 0 0 1 106 54 L 106 58 A 26 26 0 0 1 80 84 L 62 84" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+              </mask>
+              <!-- tracé des lettres : demi-plans en rotation, découpés en secteurs -->
+              <clipPath id="hmK1"><rect x="-60" y="0" width="120" height="60" transform="rotate(-205)"/></clipPath>
+              <clipPath id="hmK2"><rect x="-60" y="0" width="120" height="60" transform="rotate(-20)"/></clipPath>
+              <clipPath id="hmK3"><rect x="-60" y="0" width="120" height="60" transform="rotate(-90)"/></clipPath>
+              <mask id="hmRC" maskUnits="userSpaceOnUse" x="-20" y="-20" width="184" height="150">
+                <g transform="translate(41 56)" fill="#fff">
+                  <g clip-path="url(#hmK1)"><rect class="hm-w hm-c1" x="-60" y="0" width="120" height="60"/></g>
+                  <g clip-path="url(#hmK2)"><rect class="hm-w hm-c2" x="-60" y="0" width="120" height="60"/></g>
+                </g>
+              </mask>
+              <mask id="hmRD" maskUnits="userSpaceOnUse" x="-20" y="-20" width="184" height="150">
+                <g fill="#fff">
+                  <rect class="hm-st" x="54" y="20" width="16" height="72"/>
+                  <g transform="translate(62 56)"><g clip-path="url(#hmK3)"><rect class="hm-w hm-d1" x="-60" y="0" width="120" height="60"/></g></g>
+                </g>
+              </mask>
+              <linearGradient id="hmShG"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="hmSh" mask-type="alpha" maskUnits="userSpaceOnUse" x="-20" y="-20" width="184" height="150"><use href="#hmG"/></mask>
+            </defs>
+            <!-- empreinte visible dès la première image, effacée à la fin de l'entrée -->
+            <g class="hm-gh"><g id="hmG"><path d="M 64 28 L 42 28 A 24 24 0 0 0 18 52 L 18 60 A 24 24 0 0 0 42 84 L 64 84" fill="none" stroke="url(#hgC)" stroke-width="15" stroke-linecap="round" mask="url(#hcut)"/><path d="M 62 28 L 62 84 M 62 28 L 80 28 A 26 26 0 0 1 106 54 L 106 58 A 26 26 0 0 1 80 84 L 62 84" fill="none" stroke="url(#hgD)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+            <g>
+              <g mask="url(#hmRC)"><path d="M 64 28 L 42 28 A 24 24 0 0 0 18 52 L 18 60 A 24 24 0 0 0 42 84 L 64 84" fill="none" stroke="url(#hgC)" stroke-width="15" stroke-linecap="round" mask="url(#hcut)"/></g>
+              <path d="M 62 28 L 62 84 M 62 28 L 80 28 A 26 26 0 0 1 106 54 L 106 58 A 26 26 0 0 1 80 84 L 62 84" fill="none" stroke="url(#hgD)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" mask="url(#hmRD)"/>
+            </g>
+            <g mask="url(#hmSh)"><rect class="hm-sh" x="-52" y="-12" width="30" height="128" fill="url(#hmShG)"/></g>
+          </svg>
+          <svg class="hm-p" viewBox="0 0 134 104" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="hgP" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9ad2"/><stop offset="1" stop-color="#3fdc9a"/></linearGradient></defs>
+            <rect class="hm-x" style="--d:0s" x="92" y="10" width="9" height="9" rx="1.6" fill="url(#hgP)"/>
+            <rect class="hm-x" style="--d:.08s;--o:.95" x="104" y="3" width="7.5" height="7.5" rx="1.4" fill="url(#hgP)" opacity=".95"/>
+            <rect class="hm-x" style="--d:.05s;--o:.85" x="103" y="16" width="5.5" height="5.5" rx="1.1" fill="url(#hgP)" opacity=".85"/>
+            <rect class="hm-x" style="--d:.13s;--o:.8" x="115" y="9" width="6" height="6" rx="1.2" fill="url(#hgP)" opacity=".8"/>
+            <rect class="hm-x" style="--d:.17s;--o:.7" x="116" y="0" width="5" height="5" rx="1" fill="url(#hgP)" opacity=".7"/>
+            <rect class="hm-x" style="--d:.22s;--o:.55" x="126" y="5" width="4" height="4" rx=".8" fill="url(#hgP)" opacity=".55"/>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
@@ -770,6 +843,35 @@
     host.addEventListener('pointerenter', e=>{ if (e.pointerType === 'mouse') play(el); });
     host.addEventListener('click', ()=>play(el));
   });
+
+  // Logo vivant : inclinaison vers la souris (ordinateur seulement), pause hors écran ou onglet masqué.
+  (()=>{
+    const hm = document.querySelector('.hero-mark');
+    if (!hm) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    let seen = true, raf = 0, px = null, py = null;
+    const sync = () => hm.classList.toggle('hm-off', !seen || document.hidden);
+    const frame = () => {
+      raf = 0;
+      let x = 0, y = 0;
+      if (px !== null && seen) {
+        const r = hm.getBoundingClientRect();
+        x = Math.max(-1, Math.min(1, (px - r.left - r.width / 2) / (innerWidth / 2)));
+        y = Math.max(-1, Math.min(1, (py - r.top - r.height / 2) / (innerHeight / 2)));
+      }
+      hm.style.setProperty('--mx', x.toFixed(3));
+      hm.style.setProperty('--my', y.toFixed(3));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); ask(); }).observe(hm);
+    document.addEventListener('visibilitychange', sync);
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || !fine.matches || still.matches) return;
+      px = e.clientX; py = e.clientY; ask();
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { px = py = null; ask(); });
+  })();
 </script>
 
 </body>
