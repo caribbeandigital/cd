@@ -198,7 +198,9 @@
     .bf-js .bf-step:last-of-type .bf-nav{flex-direction:column-reverse;align-items:stretch}
   }
 /*FOOTER*/
-  .sec-contact{padding-top:0;padding-bottom:clamp(2rem,4vw,3rem)}
+  /* Un seul écart entre sections : quand la suivante a le même fond, seule sa marge du haut compte */
+  #societe,#approche{padding-bottom:0}
+  .sec-contact{padding-bottom:clamp(2rem,4vw,3rem)}
   footer{background:var(--navy-deep);color:#e6edf6;padding:clamp(2.4rem,5vw,3.4rem) 0 calc(1.8rem + env(safe-area-inset-bottom))}
   .foot{display:grid;grid-template-columns:1fr auto auto;gap:2rem clamp(2.5rem,6vw,5rem);align-items:start}
   .foot svg{height:3.2rem;width:auto}
