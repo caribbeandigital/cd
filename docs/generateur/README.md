@@ -1,13 +1,13 @@
 # Générateur du brief et de la carte
 
-Produit les pages d'accueil FR/EN (carte de l'arc antillais, et le brief quand l'adresse d'envoi existe)
-et la page de démonstration. Dossier non servi par le site : règle `/docs/*` de `_redirects` (404).
+Produit les pages d'accueil FR/EN : carte de l'arc antillais, brief guidé et colonne contact.
+En option, une page de démonstration non indexée (3e argument). Dossier non servi par le site : règle `/docs/*` de `_redirects` (404).
 
 ## Fichiers
 
-- `build3.mjs` : le générateur. **Adresse d'envoi du brief : constante `BRIEF_ENDPOINT`**, seul endroit
-  à renseigner (ou variable d'environnement `BRIEF_ENDPOINT`). Vide : l'accueil garde la carte seule
-  et la section contact actuelle ; le brief reste sur la démonstration, en simulation.
+- `build3.mjs` : le générateur. **Adresse d'envoi du brief : constante `BRIEF_ENDPOINT`**
+  (`https://cd-brief.caribbean-digital.workers.dev/`), seul endroit à la changer (ou variable d'environnement
+  `BRIEF_ENDPOINT`, utile pour tester contre un faux service local). Vide : l'accueil n'aurait que la carte.
 - `v3.js`, `v3.css` : script et styles injectés (carte, fiches, brief, envoi selon le contrat v2).
 - `map.json` : tracé des îles, produit par `gen-map.mjs`.
 - `waves.json` : position et taille des 11 vagues.
@@ -20,9 +20,9 @@ s'applique pas aux pages actuelles, qui la contiennent déjà. Depuis un dossier
 
 ```sh
 mkdir -p src out
-for f in index.html en.html apercu-996c9f218a.html; do git -C <dépôt> show b4a4e84:$f > src/$f; done
-node <dépôt>/docs/generateur/build3.mjs src out apercu-996c9f218a.html
+for f in index.html en.html; do git -C <dépôt> show b4a4e84:$f > src/$f; done
+node <dépôt>/docs/generateur/build3.mjs src out
 ```
 
-Sans adresse, `out/index.html` et `out/en.html` sont identiques aux pages en ligne au commit `6f1a6cb`.
+`out/index.html` et `out/en.html` sont identiques aux pages en ligne au commit `7ea5d8f` (brief en ligne le 14/12/2026).
 Copier ensuite les pages voulues dans le dépôt : tout push sur `master` met le site en ligne.

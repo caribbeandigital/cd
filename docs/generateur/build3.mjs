@@ -199,7 +199,7 @@ const js = t => jsTpl.split('/*T*/{}').join(JSON.stringify({
 }));
 
 // ---------------------------------------------------------------- patch a page
-// full = carte + brief + colonne contact (page de démonstration) ; sinon carte seule (accueil, tant que l'adresse d'envoi n'existe pas)
+// full = carte + brief + colonne contact ; sinon carte seule (cas d'une adresse d'envoi vide)
 function patch(page, t, endpoint, demo, full = true) {
   // Phrase « Sobres avec vos données » : version neutre, validée avec les mentions légales du brief
   page = once(page, t.dataOld, t.dataNew, 'phrase données');
@@ -240,10 +240,10 @@ ${brief(t, endpoint, demo)}
 // ================================================================ ADRESSE D'ENVOI DU BRIEF
 // Contrat v2 (docs/contrat-brief-v2.md du dépôt). L'adresse est fournie par cd-facturation, par exemple
 // 'https://cd-brief.<sous-domaine>.workers.dev/'. C'est le seul endroit où la renseigner (ou variable BRIEF_ENDPOINT).
-// Vide : l'accueil garde la carte seule et la section contact actuelle ; le brief reste sur la démo.
+// Vide : l'accueil n'a que la carte et l'ancienne section contact (adresse e-mail seule).
 const BRIEF_ENDPOINT = 'https://cd-brief.caribbean-digital.workers.dev/';
 const ENDPOINT = process.env.BRIEF_ENDPOINT || BRIEF_ENDPOINT;
-// Accueil : carte seule tant que l'adresse d'envoi du brief n'existe pas
+// Accueil : carte + brief dès qu'une adresse est renseignée
 const FULL = Boolean(ENDPOINT);
 const fr = patch(readFileSync(join(repo, 'index.html'), 'utf8').replace(/\r\n/g, '\n'), L.fr, ENDPOINT, false, FULL);
 const en = patch(readFileSync(join(repo, 'en.html'), 'utf8').replace(/\r\n/g, '\n'), L.en, ENDPOINT, false, FULL);
