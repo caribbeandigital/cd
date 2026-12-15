@@ -452,6 +452,7 @@
   .bf-status:focus{outline:none}
   .bf-status-t{font-size:1.05rem}
   .bf-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+  .bf-acts [hidden]{display:none}
   .bf-copied{font-size:.84rem;margin-top:.5rem;color:var(--mint)!important}
   .bf-copied:empty{display:none}
   .bf-info{font-size:.8rem;line-height:1.6;color:#8ea3bf!important;margin-top:1.2rem}
@@ -463,6 +464,7 @@
     .bf-fields{grid-template-columns:1fr}
     .bf-js .bf-nav .bf-btn{flex:1}
     .bf-nav>span{display:none}
+    .bf-js .bf-nav [data-go=back]{flex:0 0 auto}
   }
 
   /* Footer */
@@ -1218,6 +1220,7 @@
       status.querySelector('.bf-status-t').textContent = busy ? T.busyT : T.failT;
       status.querySelector('.bf-status-p').textContent = busy ? T.busyP : T.failP;
       status.querySelector('.bf-retry').hidden = busy;
+      status.querySelector('.bf-mail').classList.toggle('main', busy);
       status.querySelector('.bf-mail').href = 'mailto:contact@caribbean-digital.fr?subject=' + encodeURIComponent(T.subject) + '&body=' + encodeURIComponent(message());
       f.querySelector('.bf-copied').textContent = '';
       status.hidden = false;
