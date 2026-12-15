@@ -310,6 +310,20 @@
   .isl-card .ic-link{display:inline-block;margin-top:.5rem;font:600 .86rem 'Space Grotesk',sans-serif;color:var(--cyan);text-decoration:none}
   .isl-card .ic-link:hover{color:var(--deep)}
   .isl-card .ic-link[hidden]{display:none}
+  /* Mer animée — vagues discrètes désynchronisées (reprises du site actuel) */
+  .waves{pointer-events:none}
+  .waves .wv{transform-box:view-box;opacity:.11}
+  @keyframes wvA{from{transform:translate(0,0);opacity:.08}to{transform:translate(23px,-7px);opacity:.13}}
+  @keyframes wvB{from{transform:translate(0,0);opacity:.09}to{transform:translate(-22px,8px);opacity:.14}}
+  @keyframes wvC{from{transform:translate(0,0);opacity:.08}to{transform:translate(21px,7px);opacity:.12}}
+  @keyframes wvD{from{transform:translate(0,0);opacity:.1}to{transform:translate(-25px,-8px);opacity:.14}}
+  .wv1{animation:wvA 15s -2s ease-in-out infinite alternate}
+  .wv2{animation:wvC 19s -7s ease-in-out infinite alternate}
+  .wv3{animation:wvB 13s -4s ease-in-out infinite alternate}
+  .wv4{animation:wvD 21s -11s ease-in-out infinite alternate}
+  .wv5{animation:wvB 17s -3s ease-in-out infinite alternate}
+  .wv6{animation:wvA 22s -9s ease-in-out infinite alternate}
+  .wv7{animation:wvC 14s -6s ease-in-out infinite alternate}
 
   /* Approche */
   .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3rem)}
@@ -340,7 +354,12 @@
 
   /* Brief guidé : une étape à la fois (avec JS) ; sans JS, un formulaire simple d'un seul tenant */
   .contact{grid-template-columns:.85fr 1.15fr;align-items:start}
-  .ct-copy .contact-line{margin-top:1.8rem;border-bottom:none;padding-bottom:0}
+  .ct-facts{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1rem}
+  .ct-facts li{display:flex;align-items:flex-start;gap:.8rem;color:#e6edf6;font-size:1rem;line-height:1.5}
+  .ct-ic{flex:none;width:24px;height:24px;margin-top:.05rem;fill:none;stroke:var(--mint);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .ct-clock .hh,.ct-clock .mm{transform-box:view-box;transform-origin:12px 12px}
+  .ct-mail{font-size:.92rem;margin-top:1.6rem}
+  .ct-mail a{color:#fff}
   .bf-wrap{min-width:0}
   .brief,.bf-done{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(1.3rem,3vw,1.9rem)}
   .bf-done{display:none}
@@ -400,8 +419,7 @@
   .bf-copied{font-size:.84rem;margin-top:.5rem;color:var(--mint)!important}
   .bf-copied:empty{display:none}
   .bf-info{font-size:.8rem;line-height:1.6;color:#8ea3bf!important;margin-top:1.2rem}
-  .bf-info a,.bf-direct a{color:#fff}
-  .bf-direct{font-size:.92rem;margin-top:1rem}
+  .bf-info a{color:#fff}
   @media (max-width:880px){
     .contact{grid-template-columns:1fr}
   }
@@ -469,6 +487,7 @@
     html.js .dp-chart *,.isl-card,.bf-bar i{animation:none!important;transition:none!important}
     html.js .reveal{opacity:1;transform:none;transition:none}
     .btn,.feature{transition:none}
+    .wv{animation:none}
     .ill *{animation:none!important}
   }
 
@@ -759,6 +778,7 @@
         <figure class="dp-chart" aria-hidden="true">
           <svg viewBox="0 0 352 516">
             <mask id="routeM" maskUnits="userSpaceOnUse" x="0" y="0" width="352" height="516"><path class="rdraw" pathLength="1" d="M68 54C80 62 86 68 94 74C150 118 214 196 238 264C258 330 296 396 305 462" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></mask>
+            <g class="waves" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.3"><path class="wv wv1" d="M262 58c5 -3.5 10 -3.5 15 0c5 3.5 10 3.5 15 0"/><path class="wv wv2" d="M286 128c3.5 -2.5 7 -2.5 10.5 0c3.5 2.5 7 2.5 10.5 0"/><path class="wv wv3" d="M40 220c4.5 -3 9 -3 13.5 0c4.5 3 9 3 13.5 0"/><path class="wv wv4" d="M40 440c5 -3.5 10 -3.5 15 0c5 3.5 10 3.5 15 0"/><path class="wv wv5" d="M150 330c5.5 -4 11 -4 16.5 0c5.5 4 11 4 16.5 0"/><path class="wv wv6" d="M282 206c4 -3 8 -3 12 0c4 3 8 3 12 0"/><path class="wv wv7" d="M110 410c5 -3.5 10 -3.5 15 0c5 3.5 10 3.5 15 0"/></g>
             <g class="ctx"><path d="M55.8 42.6C56.3 41.9 61.1 39.2 63.8 37.8C66.5 36.4 69.4 35.6 71.9 34.2C74.4 32.8 78.2 29.6 78.8 29.4C79.4 29.2 77.3 31.5 75.3 33C73.4 34.5 69.8 36.9 67.3 38.4C64.8 39.9 62.3 41.3 60.4 42C58.5 42.7 55.2 43.3 55.8 42.6Z"/><path d="M50.8 106.6C50.8 106 50.5 105.3 50.1 104.9C49.7 104.5 48.9 104.2 48.3 104.2C47.7 104.2 46.9 104.5 46.5 104.9C46.1 105.3 45.7 106 45.7 106.6C45.7 107.1 46.1 107.9 46.5 108.3C46.9 108.7 47.7 109 48.3 109C48.9 109 49.7 108.7 50.1 108.3C50.5 107.9 50.8 107.1 50.8 106.6Z"/><path d="M81 126C81.4 125.3 81.5 124.2 81.3 123.3C81 122.5 80.3 121.4 79.5 120.8C78.7 120.3 77.4 119.9 76.6 120C75.7 120 74.8 120.6 74.3 121.2C73.9 121.9 73.8 123 74 123.9C74.3 124.7 75 125.8 75.8 126.4C76.6 126.9 77.9 127.3 78.7 127.2C79.6 127.2 80.5 126.6 81 126Z"/><path d="M91.5 138C92.2 136.4 95.7 133 98.4 133.2C101.1 133.4 105.7 137 107.6 139.2C109.5 141.4 108.7 144.2 109.9 146.4C111.1 148.6 113 150.8 114.5 152.4C116 154 118.7 155.2 119.1 156C119.5 156.8 118.3 158 116.8 157.2C115.3 156.4 112.2 152.8 109.9 151.2C107.6 149.6 105.7 149 103 147.6C100.3 146.2 95.7 144.4 93.8 142.8C91.9 141.2 90.7 139.6 91.5 138Z"/><path d="M128.3 164.4C128.3 163 127.8 161.2 127 160.2C126.2 159.1 124.8 158.1 123.6 157.9C122.4 157.7 120.8 158 119.7 158.7C118.6 159.4 117.6 160.8 117.2 162.1C116.7 163.5 116.7 165.3 117.2 166.7C117.6 168 118.6 169.4 119.7 170.1C120.8 170.8 122.4 171.1 123.6 170.9C124.8 170.7 126.2 169.7 127 168.6C127.8 167.6 128.3 165.8 128.3 164.4Z"/><path d="M221.3 104.3C220.5 101.9 218.9 99.1 217.3 97.5C215.7 96 213.3 95 211.5 95.1C209.8 95.2 207.8 96.4 206.8 98.1C205.7 99.8 205 102.7 205.2 105.2C205.3 107.7 206.2 110.9 207.5 113.1C208.7 115.2 210.9 117.2 212.7 118C214.4 118.7 216.7 118.6 218.2 117.7C219.7 116.7 221.1 114.5 221.6 112.3C222.1 110 222 106.8 221.3 104.3Z"/><path d="M202 170.4C202.6 168 204.3 164.6 206.6 163.2C209 161.8 212.6 161.4 215.9 162C219.1 162.6 224.1 164.6 226.2 166.8C228.3 169 229.5 172.6 228.5 175.2C227.6 177.8 223.7 181.4 220.5 182.4C217.2 183.4 211.8 182 209 181.2C206.1 180.4 204.3 179.4 203.2 177.6C202 175.8 201.5 172.8 202 170.4Z"/><path d="M174.3 211.8C173.9 209.9 172.9 207.7 171.9 206.4C170.8 205.1 169.2 204.2 167.9 204.1C166.7 204 165.2 204.8 164.3 206C163.5 207.1 162.8 209.2 162.7 211.1C162.7 213 163.2 215.4 163.9 217.1C164.7 218.8 166.1 220.5 167.3 221.2C168.5 222 170.2 222.1 171.3 221.5C172.4 220.9 173.6 219.4 174.1 217.8C174.6 216.1 174.7 213.7 174.3 211.8Z"/><path d="M291.9 266.4C291.7 266.1 294.2 264.8 296.5 264C298.8 263.2 304 261.8 305.7 261.6C307.4 261.4 308.2 262.1 306.9 262.8C305.5 263.5 300.1 265.2 297.6 265.8C295.1 266.4 292.1 266.7 291.9 266.4Z"/><path d="M285.5 309.6C285.5 307.8 284.8 305.7 283.7 304.3C282.5 302.9 280.6 301.6 278.8 301C277 300.5 274.6 300.5 272.7 301C270.9 301.6 269 302.9 267.8 304.3C266.7 305.7 266 307.8 266 309.6C266 311.4 266.7 313.5 267.8 314.9C269 316.3 270.9 317.6 272.7 318.2C274.6 318.7 277 318.7 278.8 318.2C280.6 317.6 282.5 316.3 283.7 314.9C284.8 313.5 285.5 311.4 285.5 309.6Z"/><path d="M240.6 318.6C240.6 317.8 239.9 316.7 239.1 316.3C238.3 315.8 236.7 315.5 235.7 315.7C234.7 315.8 233.4 316.6 233 317.3C232.5 318 232.5 319.2 233 319.9C233.4 320.6 234.7 321.4 235.7 321.5C236.7 321.7 238.3 321.4 239.1 320.9C239.9 320.5 240.6 319.4 240.6 318.6Z"/><path d="M251.6 346.8C253.7 345 257.7 343.4 261.9 345.6C266.2 347.8 274.4 354.8 276.9 360C279.4 365.2 277.9 370.8 276.9 376.8C275.9 382.8 273.5 392.4 271.1 396C268.8 399.6 265.6 399.4 263.1 398.4C260.6 397.4 258.3 394 256.2 390C254.1 386 251.6 380 250.4 374.4C249.3 368.8 249.1 361 249.3 356.4C249.5 351.8 249.5 348.6 251.6 346.8Z"/></g>
             <path class="nord" d="M334 18v14M330 22l4-4 4 4"/><text class="aD" x="334" y="44" text-anchor="middle">N</text>
             <path class="route" d="M68 54C80 62 86 68 94 74C150 118 214 196 238 264C258 330 296 396 305 462" mask="url(#routeM)"/>
@@ -824,8 +844,13 @@
         <div class="ct-copy">
           <p class="eyebrow sg">Contact</p>
           <h2>Écrivez-nous.</h2>
-          <p>Un projet ? Répondez à quatre questions rapides : votre message nous arrive déjà structuré. Partenariats, presse ou simple curiosité : écrivez-nous directement.</p>
-          <div class="contact-line"><div class="k">Adresse</div><div class="v">97133 Saint-Barthélemy</div></div>
+          <p>Un projet ? Quatre questions rapides, puis vos coordonnées : votre demande nous arrive déjà structurée. Partenariats, presse ou simple curiosité : écrivez-nous directement.</p>
+          <ul class="ct-facts">
+            <li><svg class="ct-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 4.5 11.5l5 5"/><path d="M4.5 11.5h9a6 6 0 0 1 6 6v1"/></svg><span>Réponse sous 2 jours ouvrés</span></li>
+            <li><svg class="ct-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h10.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path d="M19.5 9.5h.5a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2h-1v2.5L16 18"/></svg><span>Premier échange gratuit, en visio ou sur place à Saint-Barthélemy</span></li>
+            <li><svg class="ct-ic ct-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="hh" d="M12 12V8.2"/><path class="mm" d="M12 12h4.2"/></svg><span class="ct-time">Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année</span></li>
+          </ul>
+          <p class="ct-mail">Vous préférez écrire directement ? <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a></p>
         </div>
         <div class="bf-wrap">
           <div class="bf-done" id="merci" tabindex="-1">
@@ -919,7 +944,6 @@
               <p class="bf-info">Vos réponses servent uniquement à répondre à votre demande : ni prospection, ni revente. Elles nous parviennent via notre hébergeur, Netlify (États-Unis). <a href="mentions-legales.html">Détails dans les mentions légales</a>.</p>
             </fieldset>
           </form>
-          <p class="bf-direct">Vous préférez écrire directement ? <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a></p>
         </div>
       </div>
     </div>
@@ -1083,7 +1107,7 @@
   (()=>{
     const f = document.querySelector('form.brief');
     if (!f) return;
-    const T = {"step":"Étape %1 sur %2","pick":"Choisissez une réponse pour continuer.","eName":"Indiquez votre nom.","eEmail":"Indiquez une adresse e-mail valide.","send":"Envoyer ma demande","sending":"Envoi…","recap":"Votre brief","copied":"Message copié.","subject":"Brief de projet","keys":{"projet":"Projet","stade":"Stade","delai":"Délai","budget":"Budget","nom":"Nom","societe":"Société","email":"E-mail","telephone":"Téléphone","message":"Message"}};
+    const T = {"step":"Étape %1 sur %2","pick":"Choisissez une réponse pour continuer.","time":"Il est %t à Saint-Barthélemy","lang":"fr","eName":"Indiquez votre nom.","eEmail":"Indiquez une adresse e-mail valide.","send":"Envoyer ma demande","sending":"Envoi…","recap":"Votre brief","copied":"Message copié.","subject":"Brief de projet","keys":{"projet":"Projet","stade":"Stade","delai":"Délai","budget":"Budget","nom":"Nom","societe":"Société","email":"E-mail","telephone":"Téléphone","message":"Message"}};
     const steps = [...f.querySelectorAll('.bf-step')], last = steps.length - 1;
     const prog = f.querySelector('.bf-prog'), bar = f.querySelector('.bf-bar i');
     const status = f.querySelector('.bf-status'), done = document.getElementById('merci');
@@ -1160,6 +1184,21 @@
       }
     });
     show(0, false);
+  })();
+
+  // Heure locale de Saint-Barthélemy (UTC−4 toute l'année, sans heure d'été), mise à jour à chaque minute
+  (()=>{
+    const el = document.querySelector('.ct-time');
+    if (!el) return;
+    const T = {"step":"Étape %1 sur %2","pick":"Choisissez une réponse pour continuer.","time":"Il est %t à Saint-Barthélemy","lang":"fr","eName":"Indiquez votre nom.","eEmail":"Indiquez une adresse e-mail valide.","send":"Envoyer ma demande","sending":"Envoi…","recap":"Votre brief","copied":"Message copié.","subject":"Brief de projet","keys":{"projet":"Projet","stade":"Stade","delai":"Délai","budget":"Budget","nom":"Nom","societe":"Société","email":"E-mail","telephone":"Téléphone","message":"Message"}}, hh = document.querySelector('.ct-clock .hh'), mm = document.querySelector('.ct-clock .mm');
+    const tick = () => {
+      const now = Date.now(), d = new Date(now - 4 * 36e5), h = d.getUTCHours(), m = d.getUTCMinutes(), p = n => String(n).padStart(2, '0');
+      el.textContent = T.time.replace('%t', T.lang === 'en' ? `${h % 12 || 12}:${p(m)} ${h < 12 ? 'am' : 'pm'}` : `${p(h)}:${p(m)}`);
+      hh.style.transform = `rotate(${(h % 12 + m / 60) * 30}deg)`;
+      mm.style.transform = `rotate(${m * 6 - 90}deg)`;
+      setTimeout(tick, 60000 - now % 60000 + 50);
+    };
+    tick();
   })();
 </script>
 
