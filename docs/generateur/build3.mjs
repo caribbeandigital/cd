@@ -18,6 +18,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&
 // ---------------------------------------------------------------- texts
 const L = {
   fr: {
+    og: 'og-image-fr.png',
     h1Old: 'pensé depuis les îles.', h1New: 'pensé depuis les&nbsp;îles.',
     ftNav: 'Sections du site', ftLinks: [['societe', 'La société'], ['services', 'Expertises'], ['pulse', 'Pulse'], ['approche', 'Notre approche'], ['contact', 'Contact']],
     ftPulse: 'Sites Pulse', ftPulseLinks: [['https://pulse-sxm.com', 'Pulse Saint-Martin'], ['https://pulse-sbh.com', 'Pulse Saint-Barthélemy']], ftTab: ' (nouvel onglet)',
@@ -58,6 +59,7 @@ const L = {
     lang: 'fr',
   },
   en: {
+    og: 'og-image-en.png',
     h1Old: 'designed from the islands.', h1New: 'designed from the&nbsp;islands.',
     ftNav: 'Site sections', ftLinks: [['societe', 'Company'], ['services', 'What we do'], ['pulse', 'Pulse'], ['approche', 'Our approach'], ['contact', 'Contact']],
     ftPulse: 'Pulse websites', ftPulseLinks: [['https://pulse-sxm.com', 'Pulse Saint Martin'], ['https://pulse-sbh.com', 'Pulse Saint Barthélemy']], ftTab: ' (new tab)',
@@ -208,6 +210,10 @@ const js = t => jsTpl.split('/*T*/{}').join(JSON.stringify({
 // La ligne légale et le logo viennent de la page source ; seuls les aplats du logo changent pour le fond marine.
 function pageEnd(page, t) {
   page = once(page, t.h1Old + '</span></h1>', t.h1New + '</span></h1>', 'h1');
+  page = page.split('https://caribbean-digital.fr/og-image.png').join('https://caribbean-digital.fr/' + t.og);
+  page = once(page, '<meta name="twitter:card" content="summary_large_image">\n', `<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="https://caribbean-digital.fr/${t.og}">\n`, 'twitter:image');
+  // Les sites Pulse sont des produits, pas des pages qui identifient la société
+  page = once(page, ',"sameAs":["https://pulse-sbh.com","https://pulse-sxm.com","https://pulse-glp.com","https://pulse-mtq.com"]', '', 'ld sameAs');
   page = once(page, '"legalName":"Caribbean Digital SASU"', '"legalName":"Caribbean Digital"', 'ld legalName');
   page = once(page, '"identifier":"SIREN 107208373"', '"identifier":{"@type":"PropertyValue","propertyID":"RCS Basse-Terre","value":"107 208 373"}', 'ld identifier');
   page = page.replace(/  footer\{padding:2\.8rem 0 3\.4rem\}\n[\s\S]*?  \.foot \.legal a\{[^\n]*\n/, () => footCss);
@@ -292,7 +298,7 @@ if (demoFile) {
   const slug = demoFile.replace(/\.html$/, '');
   let demo = patch(readFileSync(join(repo, 'index.html'), 'utf8').replace(/\r\n/g, '\n'), L.fr, '', true);
   demo = demo.replace(/<meta name="description"[^>]*>\n/, '')
-    .replace(/<meta property="og:[^>]*>\n/g, '').replace(/<meta name="twitter:card"[^>]*>\n/, '')
+    .replace(/<meta property="og:[^>]*>\n/g, '').replace(/<meta name="twitter:[^>]*>\n/g, '')
     .replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n/, '')
     .replace(/<title>[^<]*<\/title>/, '<title>Aperçu interne — brief et carte</title>')

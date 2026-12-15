@@ -1,2 +1,4 @@
 # Documents internes du dépôt : jamais servis par le site
 /docs/*  /404  404!
+# Ancienne image de partage, remplacée par une version par langue
+/og-image.png  /og-image-fr.png  301
