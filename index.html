@@ -266,42 +266,78 @@
   .deploy-panel .eyebrow{color:var(--mint)}
   .deploy-panel h2{color:#fff}
   .dp-copy>p:not(.eyebrow){color:#aabdd6;font-weight:300}
-  .dp-note{font-family:'Space Grotesk',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.5);margin-top:1.3rem}
-  .dp-chart{margin:0}
-  .dp-chart svg{width:100%;height:auto;max-height:540px;display:block;margin:0 auto}
+  .dp-note{font-family:'Space Grotesk',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.5);margin-top:1rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Liste des îles : la même information que la carte, au clavier et au lecteur d'écran */
+  .isl-list{list-style:none;margin-top:1.3rem;display:grid;gap:.1rem}
+  .isl-list li{display:grid;grid-template-columns:auto 1fr;column-gap:.75rem;align-items:center;padding:.5rem .7rem;margin:0 -.7rem;border-radius:10px;transition:background .2s}
+  .isl-list li.hl{background:rgba(255,255,255,.06)}
+  .isl-list .dot{width:.55rem;height:.55rem;border-radius:50%;background:rgba(255,255,255,.3)}
+  .isl-list .on .dot{background:var(--mint);box-shadow:0 0 0 4px rgba(42,210,197,.16)}
+  .isl-list a{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#fff;text-decoration:none}
+  .isl-list a:hover{color:var(--mint)}
+  .isl-list .st{grid-column:2;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.5)}
+  .isl-list .on .st{color:var(--mint)}
+  /* Carte de l'arc : îles Pulse, contexte en silhouette, fiche au survol ou au toucher */
+  .dp-chart{margin:0 auto;position:relative;width:100%;max-width:380px}
+  .dp-chart svg{width:100%;height:auto;display:block;overflow:visible}
   .dp-chart text{font-family:'Space Grotesk',sans-serif}
-  .aL{font-size:12.5px;font-weight:700;letter-spacing:.12em;fill:#fff}
-  .aS{font-size:9.5px;letter-spacing:.05em;fill:rgba(255,255,255,.55)}
+  .aL{font-size:13.5px;font-weight:700;letter-spacing:.03em;fill:#fff;transition:fill .2s}
   .aD{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;fill:rgba(255,255,255,.45)}
   .aD.m{fill:var(--mint)}
-  svg a.isl{cursor:pointer}
-  svg a.isl:hover .aL,svg a.isl:focus .aL{fill:var(--mint)}
-  .halo{fill:none;stroke:var(--mint);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:haloAnim 2.6s ease-out infinite}
-  .halo.h2{animation-delay:1.3s}
-  @keyframes haloAnim{0%{transform:scale(.45);opacity:.85}100%{transform:scale(2.7);opacity:0}}
-  html.js .arc-draw{stroke-dasharray:1;stroke-dashoffset:1}
-  html.js .deploy-panel.in .arc-draw{animation:drawArc 1.9s .15s ease forwards}
+  .ctx{fill:rgba(255,255,255,.07)}
+  .nord{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .route{fill:none;stroke:var(--mint);stroke-width:1.3;stroke-dasharray:2 6;stroke-linecap:round;opacity:.55}
+  .pi{cursor:pointer}
+  .pi .land{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.42);stroke-width:1.2;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+  .pi.on .land{fill:var(--mint);stroke:var(--mint)}
+  .pi .hit{fill:transparent}
+  .pi.hl .land{stroke:#fff}
+  .pi.hl:not(.on) .land{fill:rgba(255,255,255,.2)}
+  .pi.hl .aL{fill:var(--mint)}
+  .pi .dotc{fill:#fff}
+  .halo{fill:none;stroke:var(--mint);stroke-width:1.4;transform-box:fill-box;transform-origin:center;opacity:0;animation:haloAnim 3.2s calc(var(--d,0s) + .7s) ease-out infinite}
+  .halo.h2{animation-delay:calc(var(--d,0s) + 2.3s)}
+  @keyframes haloAnim{0%{transform:scale(.55);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+  .flash{fill:none;stroke:var(--mint);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}
+  .pi:not(.on) .flash{stroke:rgba(255,255,255,.6)}
+  /* entrée : les îles s'allument du nord au sud, une seule fois */
+  html.js .dp-chart:not(.go) .ctx,html.js .dp-chart:not(.go) .route{opacity:0}
+  html.js .dp-chart:not(.go) .pi{opacity:.15}
+  html.js .dp-chart:not(.go) .pi text{opacity:0}
+  html.js .dp-chart:not(.go) .halo{animation:none}
+  html.js .dp-chart .rdraw{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+  html.js .dp-chart.go .rdraw{animation:drawArc 1.6s .1s ease forwards}
+  html.js .dp-chart.go .ctx{animation:mapFade .8s both}
+  html.js .dp-chart.go .pi{animation:islOn .7s var(--d) both}
+  html.js .dp-chart.go .pi text{animation:mapFade .6s calc(var(--d) + .15s) both}
+  html.js .dp-chart.go .flash{animation:flash 1s var(--d) ease-out both}
   @keyframes drawArc{to{stroke-dashoffset:0}}
-  html.js .deploy-panel svg a.isl{opacity:0}
-  html.js .deploy-panel.in svg a.isl{animation:islIn .6s ease forwards}
-  html.js .deploy-panel.in svg a.isl.i1{animation-delay:.4s}
-  html.js .deploy-panel.in svg a.isl.i2{animation-delay:.75s}
-  html.js .deploy-panel.in svg a.isl.i3{animation-delay:1.25s}
-  html.js .deploy-panel.in svg a.isl.i4{animation-delay:1.7s}
-  @keyframes islIn{to{opacity:1}}
-  /* Mer animée — vagues discrètes désynchronisées */
-  .waves .wv{transform-box:view-box;opacity:.11}
-  @keyframes wvA{from{transform:translate(0,0);opacity:.08}to{transform:translate(23px,-7px);opacity:.13}}
-  @keyframes wvB{from{transform:translate(0,0);opacity:.09}to{transform:translate(-22px,8px);opacity:.14}}
-  @keyframes wvC{from{transform:translate(0,0);opacity:.08}to{transform:translate(21px,7px);opacity:.12}}
-  @keyframes wvD{from{transform:translate(0,0);opacity:.1}to{transform:translate(-25px,-8px);opacity:.14}}
-  .wv1{animation:wvA 15s -2s ease-in-out infinite alternate}
-  .wv2{animation:wvC 19s -7s ease-in-out infinite alternate}
-  .wv3{animation:wvB 13s -4s ease-in-out infinite alternate}
-  .wv4{animation:wvD 21s -11s ease-in-out infinite alternate}
-  .wv5{animation:wvB 17s -3s ease-in-out infinite alternate}
-  .wv6{animation:wvA 22s -9s ease-in-out infinite alternate}
-  .wv7{animation:wvC 14s -6s ease-in-out infinite alternate}
+  @keyframes mapFade{from{opacity:0}}
+  @keyframes islOn{from{opacity:.15}}
+  @keyframes flash{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+  .isl-card{position:absolute;z-index:2;width:min(15rem,78%);background:#fff;color:var(--ink);border-radius:14px;padding:.85rem 1rem .9rem;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);line-height:1.45;animation:cardIn .18s ease-out}
+  .isl-card[hidden]{display:none}
+  @keyframes cardIn{from{opacity:0}}
+  .isl-card p{margin:0}
+  .isl-card .ic-name{font:700 1rem 'Space Grotesk',sans-serif}
+  .isl-card .ic-state{display:flex;align-items:center;gap:.45rem;margin-top:.2rem;font-size:.84rem;color:var(--muted)}
+  .isl-card .ic-state::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#b8c2cf}
+  .isl-card.on .ic-state::before{background:var(--mint)}
+  .isl-card .ic-link{display:inline-block;margin-top:.5rem;font:600 .86rem 'Space Grotesk',sans-serif;color:var(--cyan);text-decoration:none}
+  .isl-card .ic-link:hover{color:var(--deep)}
+  .isl-card .ic-link[hidden]{display:none}
+  /* Mer animée : quinze vagues de deux tailles, dérive horizontale lente + ondulation, vitesses selon la taille */
+  .waves{pointer-events:none}
+  .waves .wv{transform-box:fill-box;transform-origin:center}
+  .woL{stroke-width:1.5;opacity:.3}
+  .woS{stroke-width:1.25;opacity:.24}
+  .wdL{animation:wvDrift 17s var(--dl) ease-in-out infinite alternate;--a:16px}
+  .wdS{animation:wvDrift 11s var(--dl) ease-in-out infinite alternate;--a:11px}
+  .woL{animation:wvSwell 3.4s var(--dl) ease-in-out infinite alternate}
+  .woS{animation:wvSwell 2.3s var(--dl) ease-in-out infinite alternate}
+  @keyframes wvDrift{from{transform:translateX(calc(-1 * var(--a)))}to{transform:translateX(var(--a))}}
+  @keyframes wvSwell{from{transform:scaleY(1)}to{transform:translateY(-1px) scaleY(.35)}}
 
   /* Approche */
   .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3rem)}
@@ -385,8 +421,7 @@
     html{scroll-behavior:auto}
     .px,.badge .live{animation:none}
     .halo{animation:none;opacity:.3;transform:scale(1.7)}
-    html.js .arc-draw{stroke-dashoffset:0;animation:none}
-    html.js .deploy-panel svg a.isl{opacity:1;animation:none}
+    html.js .dp-chart *,.isl-card{animation:none!important;transition:none!important}
     html.js .reveal{opacity:1;transform:none;transition:none}
     .btn,.feature{transition:none}
     .wv{animation:none}
@@ -668,64 +703,47 @@
           <p class="eyebrow sg">Déploiement</p>
           <h2>L'arc antillais,<br>île après île.</h2>
           <p>Pulse est ouverte à Saint-Barthélemy et Saint-Martin, et poursuit sa route le long de l'arc des Petites Antilles — chaque île aura sa propre application et sa propre communauté.</p>
-          <p class="dp-note">Sélectionnez une île pour visiter son site<svg class="arr-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></p>
+          <ul class="isl-list" aria-label="Îles Pulse">
+            <li class="on" data-i="sxm"><span class="dot" aria-hidden="true"></span><a href="https://pulse-sxm.com" target="_blank" rel="noopener">Saint-Martin<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">En service · lancé en oct. 2026</span></li>
+            <li class="on" data-i="sbh"><span class="dot" aria-hidden="true"></span><a href="https://pulse-sbh.com" target="_blank" rel="noopener">Saint-Barthélemy<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">En service · lancé en sept. 2026</span></li>
+            <li data-i="glp"><span class="dot" aria-hidden="true"></span><a href="https://pulse-glp.com" target="_blank" rel="noopener">Guadeloupe<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">À venir</span></li>
+            <li data-i="mtq"><span class="dot" aria-hidden="true"></span><a href="https://pulse-mtq.com" target="_blank" rel="noopener">Martinique<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">À venir</span></li>
+          </ul>
+          <p class="dp-note" aria-hidden="true">Survolez ou touchez une île sur la carte</p>
         </div>
-        <figure class="dp-chart" aria-label="Carte de déploiement : Saint-Barthélemy en septembre 2026, Saint-Martin en octobre 2026, Guadeloupe et Martinique à venir">
-          <svg viewBox="0 0 400 560" role="img">
-            <defs>
-              <linearGradient id="arcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46b9e6"/><stop offset="1" stop-color="#2ad2c5"/></linearGradient>
-              <mask id="arcM" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="560">
-                <path class="arc-draw" pathLength="1" d="M 212 64 C 196 130, 158 210, 132 300 C 112 372, 100 430, 96 496" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-              </mask>
-            </defs>
-            <text class="aS" x="306" y="36" text-anchor="middle" style="font-size:11px" opacity=".6">N</text>
-            <g class="waves" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.3">
-              <path class="wv wv1" d="M 40 116 c 5 -3.5 10 -3.5 15 0 c 5 3.5 10 3.5 15 0"/>
-              <path class="wv wv2" d="M 66 150 c 3.5 -2.5 7 -2.5 10.5 0 c 3.5 2.5 7 2.5 10.5 0"/>
-              <path class="wv wv3" d="M 30 250 c 4.5 -3 9 -3 13.5 0 c 4.5 3 9 3 13.5 0"/>
-              <path class="wv wv4" d="M 40 430 c 5 -3.5 10 -3.5 15 0 c 5 3.5 10 3.5 15 0"/>
-              <path class="wv wv5" d="M 250 250 c 5.5 -4 11 -4 16.5 0 c 5.5 4 11 4 16.5 0"/>
-              <path class="wv wv6" d="M 300 360 c 4 -3 8 -3 12 0 c 4 3 8 3 12 0"/>
-              <path class="wv wv7" d="M 270 430 c 5 -3.5 10 -3.5 15 0 c 5 3.5 10 3.5 15 0"/>
+        <figure class="dp-chart" aria-hidden="true">
+          <svg viewBox="0 0 352 516">
+            <mask id="routeM" maskUnits="userSpaceOnUse" x="0" y="0" width="352" height="516"><path class="rdraw" pathLength="1" d="M68 54C80 62 86 68 94 74C150 118 214 196 238 264C258 330 296 396 305 462" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></mask>
+            <g class="waves" fill="none" stroke="#fff" stroke-linecap="round"><g transform="translate(262 112)"><g class="wv wdL" style="--dl:-0s"><path class="wv woL" style="--dl:-0s" d="M0 0c4.3 -4.5 8.7 -4.5 13 0c4.3 4.5 8.7 4.5 13 0"/></g></g><g transform="translate(18 500)"><g class="wv wdS" style="--dl:-2.7s"><path class="wv woS" style="--dl:-0.9s" d="M0 0c2.5 -3 5 -3 7.5 0c2.5 3 5 3 7.5 0"/></g></g><g transform="translate(182 356)"><g class="wv wdL" style="--dl:-5.4s"><path class="wv woL" style="--dl:-1.8s" d="M0 0c4.3 -4.5 8.7 -4.5 13 0c4.3 4.5 8.7 4.5 13 0"/></g></g><g transform="translate(18 248)"><g class="wv wdS" style="--dl:-8.100000000000001s"><path class="wv woS" style="--dl:-2.7s" d="M0 0c2.5 -3 5 -3 7.5 0c2.5 3 5 3 7.5 0"/></g></g><g transform="translate(210 502)"><g class="wv wdS" style="--dl:-10.8s"><path class="wv woS" style="--dl:-0.6000000000000001s" d="M0 0c2.5 -3 5 -3 7.5 0c2.5 3 5 3 7.5 0"/></g></g><g transform="translate(126 364)"><g class="wv wdL" style="--dl:-13.5s"><path class="wv woL" style="--dl:-1.5s" d="M0 0c4.3 -4.5 8.7 -4.5 13 0c4.3 4.5 8.7 4.5 13 0"/></g></g><g transform="translate(208 10)"><g class="wv wdL" style="--dl:-16.200000000000003s"><path class="wv woL" style="--dl:-2.4000000000000004s" d="M0 0c4.3 -4.5 8.7 -4.5 13 0c4.3 4.5 8.7 4.5 13 0"/></g></g><g transform="translate(318 204)"><g class="wv wdS" style="--dl:-1.9000000000000021s"><path class="wv woS" style="--dl:-0.2999999999999998s" d="M0 0c2.5 -3 5 -3 7.5 0c2.5 3 5 3 7.5 0"/></g></g><g transform="translate(26 404)"><g class="wv wdL" style="--dl:-4.600000000000001s"><path class="wv woL" style="--dl:-1.2000000000000002s" d="M0 0c4.3 -4.5 8.7 -4.5 13 0c4.3 4.5 8.7 4.5 13 0"/></g></g><g transform="translate(118 456)"><g class="wv wdS" style="--dl:-7.300000000000001s"><path class="wv woS" style="--dl:-2.0999999999999996s" d="M0 0c2.5 -3 5 -3 7.5 0c2.5 3 5 3 7.5 0"/></g></g><g transform="translate(184 412)"><g class="wv wdL" style="--dl:-10s"><path class="wv woL" style="--dl:-0s" d="M0 0c4.3 -4.5 8.7 -4.5 13 0c4.3 4.5 8.7 4.5 13 0"/></g></g></g>
+            <g class="ctx"><path d="M55.8 42.6C56.3 41.9 61.1 39.2 63.8 37.8C66.5 36.4 69.4 35.6 71.9 34.2C74.4 32.8 78.2 29.6 78.8 29.4C79.4 29.2 77.3 31.5 75.3 33C73.4 34.5 69.8 36.9 67.3 38.4C64.8 39.9 62.3 41.3 60.4 42C58.5 42.7 55.2 43.3 55.8 42.6Z"/><path d="M50.8 106.6C50.8 106 50.5 105.3 50.1 104.9C49.7 104.5 48.9 104.2 48.3 104.2C47.7 104.2 46.9 104.5 46.5 104.9C46.1 105.3 45.7 106 45.7 106.6C45.7 107.1 46.1 107.9 46.5 108.3C46.9 108.7 47.7 109 48.3 109C48.9 109 49.7 108.7 50.1 108.3C50.5 107.9 50.8 107.1 50.8 106.6Z"/><path d="M81 126C81.4 125.3 81.5 124.2 81.3 123.3C81 122.5 80.3 121.4 79.5 120.8C78.7 120.3 77.4 119.9 76.6 120C75.7 120 74.8 120.6 74.3 121.2C73.9 121.9 73.8 123 74 123.9C74.3 124.7 75 125.8 75.8 126.4C76.6 126.9 77.9 127.3 78.7 127.2C79.6 127.2 80.5 126.6 81 126Z"/><path d="M91.5 138C92.2 136.4 95.7 133 98.4 133.2C101.1 133.4 105.7 137 107.6 139.2C109.5 141.4 108.7 144.2 109.9 146.4C111.1 148.6 113 150.8 114.5 152.4C116 154 118.7 155.2 119.1 156C119.5 156.8 118.3 158 116.8 157.2C115.3 156.4 112.2 152.8 109.9 151.2C107.6 149.6 105.7 149 103 147.6C100.3 146.2 95.7 144.4 93.8 142.8C91.9 141.2 90.7 139.6 91.5 138Z"/><path d="M128.3 164.4C128.3 163 127.8 161.2 127 160.2C126.2 159.1 124.8 158.1 123.6 157.9C122.4 157.7 120.8 158 119.7 158.7C118.6 159.4 117.6 160.8 117.2 162.1C116.7 163.5 116.7 165.3 117.2 166.7C117.6 168 118.6 169.4 119.7 170.1C120.8 170.8 122.4 171.1 123.6 170.9C124.8 170.7 126.2 169.7 127 168.6C127.8 167.6 128.3 165.8 128.3 164.4Z"/><path d="M221.3 104.3C220.5 101.9 218.9 99.1 217.3 97.5C215.7 96 213.3 95 211.5 95.1C209.8 95.2 207.8 96.4 206.8 98.1C205.7 99.8 205 102.7 205.2 105.2C205.3 107.7 206.2 110.9 207.5 113.1C208.7 115.2 210.9 117.2 212.7 118C214.4 118.7 216.7 118.6 218.2 117.7C219.7 116.7 221.1 114.5 221.6 112.3C222.1 110 222 106.8 221.3 104.3Z"/><path d="M202 170.4C202.6 168 204.3 164.6 206.6 163.2C209 161.8 212.6 161.4 215.9 162C219.1 162.6 224.1 164.6 226.2 166.8C228.3 169 229.5 172.6 228.5 175.2C227.6 177.8 223.7 181.4 220.5 182.4C217.2 183.4 211.8 182 209 181.2C206.1 180.4 204.3 179.4 203.2 177.6C202 175.8 201.5 172.8 202 170.4Z"/><path d="M174.3 211.8C173.9 209.9 172.9 207.7 171.9 206.4C170.8 205.1 169.2 204.2 167.9 204.1C166.7 204 165.2 204.8 164.3 206C163.5 207.1 162.8 209.2 162.7 211.1C162.7 213 163.2 215.4 163.9 217.1C164.7 218.8 166.1 220.5 167.3 221.2C168.5 222 170.2 222.1 171.3 221.5C172.4 220.9 173.6 219.4 174.1 217.8C174.6 216.1 174.7 213.7 174.3 211.8Z"/><path d="M291.9 266.4C291.7 266.1 294.2 264.8 296.5 264C298.8 263.2 304 261.8 305.7 261.6C307.4 261.4 308.2 262.1 306.9 262.8C305.5 263.5 300.1 265.2 297.6 265.8C295.1 266.4 292.1 266.7 291.9 266.4Z"/><path d="M285.5 309.6C285.5 307.8 284.8 305.7 283.7 304.3C282.5 302.9 280.6 301.6 278.8 301C277 300.5 274.6 300.5 272.7 301C270.9 301.6 269 302.9 267.8 304.3C266.7 305.7 266 307.8 266 309.6C266 311.4 266.7 313.5 267.8 314.9C269 316.3 270.9 317.6 272.7 318.2C274.6 318.7 277 318.7 278.8 318.2C280.6 317.6 282.5 316.3 283.7 314.9C284.8 313.5 285.5 311.4 285.5 309.6Z"/><path d="M240.6 318.6C240.6 317.8 239.9 316.7 239.1 316.3C238.3 315.8 236.7 315.5 235.7 315.7C234.7 315.8 233.4 316.6 233 317.3C232.5 318 232.5 319.2 233 319.9C233.4 320.6 234.7 321.4 235.7 321.5C236.7 321.7 238.3 321.4 239.1 320.9C239.9 320.5 240.6 319.4 240.6 318.6Z"/><path d="M251.6 346.8C253.7 345 257.7 343.4 261.9 345.6C266.2 347.8 274.4 354.8 276.9 360C279.4 365.2 277.9 370.8 276.9 376.8C275.9 382.8 273.5 392.4 271.1 396C268.8 399.6 265.6 399.4 263.1 398.4C260.6 397.4 258.3 394 256.2 390C254.1 386 251.6 380 250.4 374.4C249.3 368.8 249.1 361 249.3 356.4C249.5 351.8 249.5 348.6 251.6 346.8Z"/></g>
+            <path class="nord" d="M334 18v14M330 22l4-4 4 4"/><text class="aD" x="334" y="44" text-anchor="middle">N</text>
+            <path class="route" d="M68 54C80 62 86 68 94 74C150 118 214 196 238 264C258 330 296 396 305 462" mask="url(#routeM)"/>
+            <g class="pi on" data-i="sxm" data-x="68.4" data-y="54" data-r="17" style="--d:.2s">
+              <path class="land" d="M52.4 55.4C53.2 54.8 56.3 54.3 58.1 54C59.9 53.7 61.8 54.2 63.3 53.6C64.7 53 65.8 51.5 66.7 50.4C67.6 49.3 67.3 47.7 68.4 46.8C69.6 45.9 72.2 45.2 73.6 45C75.1 44.8 75.9 45.1 77.1 45.7C78.2 46.3 79.4 47.7 80.5 48.6C81.7 49.5 83.6 50.1 84 51.3C84.4 52.5 84 54.5 83.1 55.8C82.3 57.2 80.1 58.3 78.8 59.4C77.5 60.5 76.8 61.9 75.3 62.6C73.9 63.4 72.2 63.8 70.2 63.7C68.1 63.6 65.3 62.5 63.3 61.9C61.2 61.3 59.7 60.8 58.1 60.1C56.4 59.4 54.2 58.4 53.2 57.6C52.3 56.8 51.6 56 52.4 55.4Z"/>
+              <circle class="flash" cx="68.4" cy="54" r="10"/><circle class="halo" cx="68.4" cy="54" r="8"/><circle class="halo h2" cx="68.4" cy="54" r="8"/><circle class="dotc" cx="68.4" cy="54" r="2.2"/>
+              <text class="aL" x="86" y="44" text-anchor="start">Saint-Martin</text><text class="aD m" x="86" y="58" text-anchor="start">En service</text>
+              <circle class="hit" cx="68.4" cy="54" r="17"/>
             </g>
-            <path d="M 212 64 C 196 130, 158 210, 132 300 C 112 372, 100 430, 96 496" fill="none" stroke="url(#arcG)" stroke-width="1.6" stroke-dasharray="3 6" stroke-linecap="round" mask="url(#arcM)" opacity=".95"/>
-
-            <a class="isl i1" href="https://pulse-sxm.com" target="_blank" rel="noopener" aria-label="Pulse Saint-Martin — lancement octobre 2026">
-              <circle cx="209" cy="78" r="28" fill="transparent"/>
-              <circle class="halo" cx="209" cy="78" r="10"/>
-              <circle class="halo h2" cx="209" cy="78" r="10"/>
-              <path d="M 201.5 77.5 C 202 73.8, 205.5 71.4, 209.5 72 C 213.5 72.6, 216.4 74.8, 216 78.2 C 215.6 81.6, 212 83.9, 208 83.4 C 204.4 82.9, 201.1 81.1, 201.5 77.5 Z" fill="#2ad2c5"/>
-              <text class="aL" x="228" y="74">SXM</text>
-              <text class="aS" x="228" y="89">Saint-Martin · 18°04′N</text>
-              <text class="aD m" x="228" y="104">Lancement · Oct. 2026</text>
-            </a>
-
-            <a class="isl i2" href="https://pulse-sbh.com" target="_blank" rel="noopener" aria-label="Pulse Saint-Barthélemy — lancement septembre 2026">
-              <circle cx="182" cy="160" r="30" fill="transparent"/>
-              <circle class="halo" cx="182" cy="160" r="10"/>
-              <circle class="halo h2" cx="182" cy="160" r="10"/>
-              <path d="M 174.6 158.6 C 175.4 154.6, 179.2 151.8, 183.6 152.6 C 187.8 153.4, 190.6 156.6, 190.2 160.4 C 189.8 164.4, 186 167.2, 181.6 166.8 C 177 166.4, 173.8 162.8, 174.6 158.6 Z" fill="#2ad2c5"/>
-              <text class="aL" x="206" y="155">SBH</text>
-              <text class="aS" x="206" y="170">Saint-Barthélemy · 17°54′N</text>
-              <text class="aD m" x="206" y="185">Lancement · Sept. 2026</text>
-            </a>
-
-            <a class="isl i3" href="https://pulse-glp.com" target="_blank" rel="noopener" aria-label="Pulse Guadeloupe — à venir">
-              <circle cx="124" cy="326" r="28" fill="transparent"/>
-              <path d="M 114.8 324.4 C 115.6 320.8, 119 318.6, 122.6 319.6 C 124.4 320.1, 125.8 319.4, 127.8 319.9 C 131.4 320.8, 133.4 323.6, 132.4 326.8 C 131.4 329.9, 128.2 331.1, 125.2 330.3 C 123.6 329.9, 121.9 330.9, 119.8 330.6 C 116.4 330.1, 114.1 327.6, 114.8 324.4 Z" fill="transparent" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linejoin="round"/>
-              <text class="aL" x="144" y="322">GLP</text>
-              <text class="aS" x="144" y="337">Guadeloupe · 16°15′N</text>
-              <text class="aD" x="144" y="352">À venir</text>
-            </a>
-
-            <a class="isl i4" href="https://pulse-mtq.com" target="_blank" rel="noopener" aria-label="Pulse Martinique — à venir">
-              <circle cx="97" cy="492" r="28" fill="transparent"/>
-              <path d="M 92.4 486.4 C 94.6 484.2, 98.2 484.6, 100.2 487 C 102.2 489.4, 102.8 493, 101.4 496.2 C 100 499.4, 96.6 500.8, 93.9 499 C 91.2 497.2, 90.4 493.8, 91.2 490.6 C 91.6 488.9, 91.4 487.4, 92.4 486.4 Z" fill="transparent" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-linejoin="round"/>
-              <text class="aL" x="117" y="488">MTQ</text>
-              <text class="aS" x="117" y="503">Martinique · 14°40′N</text>
-              <text class="aD" x="117" y="518">À venir</text>
-            </a>
+            <g class="pi on" data-i="sbh" data-x="94.4" data-y="73.8" data-r="15" style="--d:.55s">
+              <path class="land" d="M85 73.8C85.4 72.8 87.8 71.3 89.2 70.6C90.6 69.8 91.9 69.5 93.3 69.5C94.7 69.5 96.1 70.2 97.5 70.6C98.8 70.9 100.6 70.9 101.6 71.4C102.6 72 103.7 72.9 103.7 73.8C103.7 74.7 102.6 76.2 101.6 77C100.6 77.9 99 78.6 97.5 78.8C95.9 78.9 94 78.2 92.3 77.9C90.6 77.6 88.3 77.5 87.1 76.8C85.9 76.1 84.7 74.8 85 73.8Z"/>
+              <circle class="flash" cx="94.4" cy="73.8" r="10"/><circle class="halo" cx="94.4" cy="73.8" r="8"/><circle class="halo h2" cx="94.4" cy="73.8" r="8"/><circle class="dotc" cx="94.4" cy="73.8" r="2.2"/>
+              <text class="aL" x="112" y="82" text-anchor="start">Saint-Barthélemy</text><text class="aD m" x="112" y="96" text-anchor="start">En service</text>
+              <circle class="hit" cx="94.4" cy="73.8" r="15"/>
+            </g>
+            <g class="pi" data-i="glp" data-x="242.4" data-y="272.4" data-r="38" style="--d:1s">
+              <path class="land" d="M220.5 260.4C223 259.8 227 261.8 229.7 262.8C232.4 263.8 234.7 265.2 236.6 266.4C238.5 267.6 239.9 270.6 241.2 270C242.5 269.4 244.2 265.2 244.7 262.8C245.1 260.4 243.9 258 244.1 255.6C244.3 253.2 244.8 250.7 245.8 248.4C246.9 246.1 248.9 242.8 250.4 241.8C252 240.8 253.5 241.3 255 242.4C256.6 243.5 258.1 246.2 259.6 248.4C261.2 250.6 263.1 253.3 264.2 255.6C265.4 257.9 265 260.2 266.5 262.2C268.1 264.2 271.1 266.2 273.5 267.6C275.8 269 278.4 269.9 280.4 270.6C282.3 271.3 285 271.4 285 271.8C285 272.2 282.3 272.7 280.4 273C278.4 273.3 276.5 273 273.5 273.6C270.4 274.2 265.6 275.9 261.9 276.6C258.3 277.3 254.4 278 251.6 277.8C248.7 277.6 246.4 275.6 244.7 275.4C242.9 275.2 242 275.5 241.2 276.6C240.4 277.7 240.4 279.3 240 282C239.7 284.7 239.5 289.8 238.9 292.8C238.3 295.8 238.1 297.9 236.6 300C235.1 302.1 232 304.7 229.7 305.4C227.4 306.1 224.7 305.7 222.8 304.2C220.9 302.7 219.3 299.5 218.2 296.4C217 293.3 216.4 289 215.9 285.6C215.3 282.2 214.9 279.2 214.7 276C214.5 272.8 213.8 269 214.7 266.4C215.7 263.8 218 261 220.5 260.4Z"/>
+              <circle class="flash" cx="242.4" cy="272.4" r="10"/>
+              <text class="aL" x="205" y="262" text-anchor="end">Guadeloupe</text><text class="aD" x="205" y="276" text-anchor="end">À venir</text>
+              <circle class="hit" cx="242.4" cy="272.4" r="38"/>
+            </g>
+            <g class="pi" data-i="mtq" data-x="305.7" data-y="465.6" data-r="34" style="--d:1.45s">
+              <path class="land" d="M285 437.4C287.1 436.8 289.6 437.1 291.9 438C294.2 438.9 296.1 441.2 298.8 442.8C301.5 444.4 305.9 446.2 308 447.6C310.1 449 310.5 450.4 311.5 451.2C312.4 452 312.4 452.7 313.8 452.4C315.1 452.1 317.6 449.9 319.5 449.4C321.4 448.9 325.3 449 325.3 449.4C325.3 449.8 321.4 450.6 319.5 451.6C317.6 452.6 314.1 453.7 313.8 455.4C313.4 457.1 315.9 459.9 317.2 462C318.6 464.1 320.5 465.6 321.8 468C323.2 470.4 324.5 473.2 325.3 476.4C326 479.6 327 484.1 326.4 487.2C325.9 490.3 323 494.4 321.8 495C320.7 495.6 320.9 491.9 319.5 490.8C318.2 489.7 315.7 488.9 313.8 488.4C311.8 487.9 309.9 488 308 487.8C306.1 487.6 304.2 487.5 302.2 487.2C300.3 486.9 297.8 486.8 296.5 486C295.1 485.2 293.8 483.8 294.2 482.4C294.6 481 297.4 479.2 298.8 477.6C300.1 476 301.1 474 302.2 472.8C303.4 471.6 306.5 470.9 305.7 470.4C304.9 469.9 299.9 471 297.6 469.8C295.3 468.6 293.8 465.9 291.9 463.2C290 460.5 288 456.4 286.1 453.6C284.2 450.8 281.5 448.4 280.4 446.4C279.2 444.4 278.4 443.1 279.2 441.6C280 440.1 282.9 438 285 437.4Z"/>
+              <circle class="flash" cx="305.7" cy="465.6" r="10"/>
+              <text class="aL" x="272" y="456" text-anchor="end">Martinique</text><text class="aD" x="272" y="470" text-anchor="end">À venir</text>
+              <circle class="hit" cx="305.7" cy="465.6" r="34"/>
+            </g>
           </svg>
+          <div class="isl-card" hidden><p class="ic-name"></p><p class="ic-state"></p><a class="ic-link" tabindex="-1" target="_blank" rel="noopener"></a></div>
         </figure>
       </div>
     </div>
@@ -872,6 +890,66 @@
     }, { passive: true });
     document.documentElement.addEventListener('mouseleave', () => { px = py = null; ask(); });
   })();
+
+  // Carte de l'arc : entrée nord → sud une seule fois, fiche d'île au survol ou au toucher (une à la fois)
+  (()=>{
+    const fig = document.querySelector('.dp-chart');
+    if (!fig) return;
+    const card = fig.querySelector('.isl-card'), svg = fig.querySelector('svg'), vb = svg.viewBox.baseVal;
+    const rows = new Map([...document.querySelectorAll('.isl-list li')].map(li => [li.dataset.i, li]));
+    const isles = new Map([...fig.querySelectorAll('.pi')].map(g => [g.dataset.i, g]));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) fig.classList.add('go');
+    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { fig.classList.add('go'); o.disconnect(); } }, { threshold: .35 }).observe(fig);
+    let cur = null, timer = 0;
+    const close = () => {
+      clearTimeout(timer);
+      if (!cur) return;
+      isles.get(cur).classList.remove('hl'); rows.get(cur).classList.remove('hl');
+      card.hidden = true; cur = null;
+    };
+    const open = i => {
+      clearTimeout(timer);
+      if (cur === i) return;
+      close(); cur = i;
+      const g = isles.get(i), li = rows.get(i), a = li.querySelector('a'), link = card.querySelector('.ic-link');
+      g.classList.add('hl'); li.classList.add('hl');
+      card.className = 'isl-card' + (li.classList.contains('on') ? ' on' : '');
+      card.querySelector('.ic-name').textContent = a.firstChild.textContent;
+      card.querySelector('.ic-state').textContent = li.querySelector('.st').textContent;
+      link.hidden = !a.href;
+      if (a.href) { link.href = a.href; link.textContent = a.hostname + ' ↗'; }
+      card.hidden = false;
+      // Fiche à côté de l'île, sinon dessous ou dessus, de plus en plus loin : la première place qui tient dans le cadre sans cacher une autre île
+      const fr = fig.getBoundingClientRect(), sr = svg.getBoundingClientRect(), k = sr.width / vb.width, ox = sr.left - fr.left, oy = sr.top - fr.top;
+      const W = fr.width, H = fr.height, cw = card.offsetWidth, ch = card.offsetHeight, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const at = e => ({ x: ox + e.dataset.x * k, y: oy + e.dataset.y * k, r: e.dataset.r * k });
+      const c = at(g), others = [...isles.values()].filter(e => e !== g).map(at);
+      const cx = cl(c.x - cw / 2, 4, W - cw - 4);
+      const spots = [[g.dataset.x > vb.width / 2 ? c.x - c.r - 8 - cw : c.x + c.r + 8, c.y - ch / 2], [cx, c.y + c.r + 8], [cx, c.y - c.r - 8 - ch]];
+      const fits = ([l, t]) => l >= 4 && l + cw <= W - 4 && t >= 0 && t + ch <= H;
+      const free = ([l, t]) => others.every(o => o.x + o.r < l || o.x - o.r > l + cw || o.y + o.r < t || o.y - o.r > t + ch);
+      for (let d = 4; d < H; d += 6) for (const l of [spots[0][0], cx, 4, W - cw - 4]) spots.push([l, c.y + c.r + d], [l, c.y - c.r - d - ch]);
+      const [left, top] = spots.find(p => fits(p) && free(p)) || spots.find(fits) || [cx, cl(c.y + c.r + 8, 0, H - ch)];
+      card.style.left = left + 'px'; card.style.top = top + 'px';
+    };
+    const later = () => { clearTimeout(timer); timer = setTimeout(close, 280); };
+    for (const [i, g] of isles) {
+      g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(i); });
+      g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later(); });
+      g.addEventListener('click', () => open(i));
+    }
+    card.addEventListener('pointerenter', () => clearTimeout(timer));
+    card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') later(); });
+    for (const [i, li] of rows) {
+      li.addEventListener('mouseenter', () => open(i));
+      li.addEventListener('mouseleave', later);
+      li.addEventListener('focusin', () => open(i));
+      li.addEventListener('focusout', later);
+    }
+    document.addEventListener('pointerdown', e => { if (cur && !card.contains(e.target) && !e.target.closest('.pi, .isl-list li')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  })();
+
 </script>
 
 </body>
