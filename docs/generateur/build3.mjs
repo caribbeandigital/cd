@@ -18,6 +18,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&
 // ---------------------------------------------------------------- texts
 const L = {
   fr: {
+    dataOld: "Les données sont hébergées dans l'Union européenne et ne sont ni vendues ni cédées.",
+    dataNew: "Vos données ne sont ni vendues ni cédées, et nous ne collectons que le strict nécessaire.",
     islands: [
       { i: 'sxm', name: 'Saint-Martin', on: true, state: 'En service depuis oct. 2026', short: 'En service', href: 'https://pulse-sxm.com' },
       { i: 'sbh', name: 'Saint-Barthélemy', on: true, state: 'En service depuis sept. 2026', short: 'En service', href: 'https://pulse-sbh.com' },
@@ -53,6 +55,8 @@ const L = {
     lang: 'fr',
   },
   en: {
+    dataOld: 'Data is hosted in the European Union and is never sold or shared.',
+    dataNew: 'Your data is never sold or shared, and we only collect what we need.',
     islands: [
       { i: 'sxm', name: 'Saint Martin', on: true, state: 'Live since Oct. 2026', short: 'Live', href: 'https://pulse-sxm.com' },
       { i: 'sbh', name: 'Saint Barthélemy', on: true, state: 'Live since Sept. 2026', short: 'Live', href: 'https://pulse-sbh.com' },
@@ -197,6 +201,8 @@ const js = t => jsTpl.split('/*T*/{}').join(JSON.stringify({
 // ---------------------------------------------------------------- patch a page
 // full = carte + brief + colonne contact (page de démonstration) ; sinon carte seule (accueil, tant que l'adresse d'envoi n'existe pas)
 function patch(page, t, endpoint, demo, full = true) {
+  // Phrase « Sobres avec vos données » : version neutre, validée avec les mentions légales du brief
+  page = once(page, t.dataOld, t.dataNew, 'phrase données');
   // CSS: deployment block (note -> waves) and contact block
   page = page.replace(/  \.dp-note\{[\s\S]*?  \.wv7\{[^\n]*\n/, () => css.split('/*CONTACT*/')[0]);
   if (full) page = once(page, '  .contact-line .v{color:#e6edf6;font-size:1rem}\n', '  .contact-line .v{color:#e6edf6;font-size:1rem}\n' + css.split('/*CONTACT*/')[1], 'contact css');
