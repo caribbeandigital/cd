@@ -1,5 +1,7 @@
 # Contrat d'envoi du brief — v1
 
+> **Remplacé par la v2 :** voir `contrat-brief-v2.md`. Ce fichier est gardé pour mémoire (référencé par cd-facturation).
+
 Service attendu : une adresse HTTPS qui reçoit le brief du site caribbean-digital.fr et le transmet à contact@caribbean-digital.fr.
 
 ## Requête

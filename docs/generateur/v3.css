@@ -1,0 +1,192 @@
+  .dp-note{font-family:'Space Grotesk',sans-serif;font-size:.76rem;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.5);margin-top:1rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Liste des îles : la même information que la carte, au clavier et au lecteur d'écran */
+  .isl-list{list-style:none;margin-top:1.3rem;display:grid;gap:.1rem}
+  .isl-list li{display:grid;grid-template-columns:auto 1fr;column-gap:.75rem;align-items:center;padding:.5rem .7rem;margin:0 -.7rem;border-radius:10px;transition:background .2s}
+  .isl-list li.hl{background:rgba(255,255,255,.06)}
+  .isl-list .dot{width:.55rem;height:.55rem;border-radius:50%;background:rgba(255,255,255,.3)}
+  .isl-list .on .dot{background:var(--mint);box-shadow:0 0 0 4px rgba(42,210,197,.16)}
+  .isl-list a{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#fff;text-decoration:none}
+  .isl-list a:hover{color:var(--mint)}
+  .isl-list .st{grid-column:2;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.5)}
+  .isl-list .on .st{color:var(--mint)}
+  /* Carte de l'arc : îles Pulse, contexte en silhouette, fiche au survol ou au toucher */
+  .dp-chart{margin:0 auto;position:relative;width:100%;max-width:380px}
+  .dp-chart svg{width:100%;height:auto;display:block;overflow:visible}
+  .dp-chart text{font-family:'Space Grotesk',sans-serif}
+  .aL{font-size:13.5px;font-weight:700;letter-spacing:.03em;fill:#fff;transition:fill .2s}
+  .aD{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;fill:rgba(255,255,255,.45)}
+  .aD.m{fill:var(--mint)}
+  .ctx{fill:rgba(255,255,255,.07)}
+  .nord{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .route{fill:none;stroke:var(--mint);stroke-width:1.3;stroke-dasharray:2 6;stroke-linecap:round;opacity:.55}
+  .pi{cursor:pointer}
+  .pi .land{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.42);stroke-width:1.2;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+  .pi.on .land{fill:var(--mint);stroke:var(--mint)}
+  .pi .hit{fill:transparent}
+  .pi.hl .land{stroke:#fff}
+  .pi.hl:not(.on) .land{fill:rgba(255,255,255,.2)}
+  .pi.hl .aL{fill:var(--mint)}
+  .pi .dotc{fill:#fff}
+  .halo{fill:none;stroke:var(--mint);stroke-width:1.4;transform-box:fill-box;transform-origin:center;opacity:0;animation:haloAnim 3.2s calc(var(--d,0s) + .7s) ease-out infinite}
+  .halo.h2{animation-delay:calc(var(--d,0s) + 2.3s)}
+  @keyframes haloAnim{0%{transform:scale(.55);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+  .flash{fill:none;stroke:var(--mint);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}
+  .pi:not(.on) .flash{stroke:rgba(255,255,255,.6)}
+  /* entrée : les îles s'allument du nord au sud, une seule fois */
+  html.js .dp-chart:not(.go) .ctx,html.js .dp-chart:not(.go) .route{opacity:0}
+  html.js .dp-chart:not(.go) .pi{opacity:.15}
+  html.js .dp-chart:not(.go) .pi text{opacity:0}
+  html.js .dp-chart:not(.go) .halo{animation:none}
+  html.js .dp-chart .rdraw{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+  html.js .dp-chart.go .rdraw{animation:drawArc 1.6s .1s ease forwards}
+  html.js .dp-chart.go .ctx{animation:mapFade .8s both}
+  html.js .dp-chart.go .pi{animation:islOn .7s var(--d) both}
+  html.js .dp-chart.go .pi text{animation:mapFade .6s calc(var(--d) + .15s) both}
+  html.js .dp-chart.go .flash{animation:flash 1s var(--d) ease-out both}
+  @keyframes drawArc{to{stroke-dashoffset:0}}
+  @keyframes mapFade{from{opacity:0}}
+  @keyframes islOn{from{opacity:.15}}
+  @keyframes flash{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+  .isl-card{position:absolute;z-index:2;width:max-content;max-width:min(17rem,calc(100% - 8px));background:#fff;color:var(--ink);border-radius:14px;padding:.85rem 1rem .9rem;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);line-height:1.45;animation:cardIn .18s ease-out}
+  .isl-card[hidden]{display:none}
+  @keyframes cardIn{from{opacity:0}}
+  .isl-card p{margin:0}
+  .isl-card .ic-name{font:700 1rem 'Space Grotesk',sans-serif}
+  .isl-card .ic-state{display:flex;align-items:flex-start;gap:.45rem;margin-top:.2rem;font-size:.84rem;color:var(--muted)}
+  .isl-card .ic-state::before{content:"";flex:none;margin-top:.42em;width:.5rem;height:.5rem;border-radius:50%;background:#b8c2cf}
+  .isl-card.on .ic-state::before{background:var(--mint)}
+  .isl-card .ic-link{display:inline-flex;align-items:center;gap:.3em;margin-top:.5rem;font:600 .86rem 'Space Grotesk',sans-serif;color:var(--cyan);text-decoration:none}
+  .isl-card .ic-link svg{flex:none;width:.78em;height:.78em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .isl-card .ic-link:hover{color:var(--deep)}
+  .isl-card .ic-link[hidden]{display:none}
+  /* Mer animée : quinze vagues de deux tailles, dérive horizontale lente + ondulation, vitesses selon la taille */
+  .waves{pointer-events:none}
+  .waves .wv{transform-box:fill-box;transform-origin:center}
+  .woL{stroke-width:1.5;opacity:.3}
+  .woS{stroke-width:1.25;opacity:.24}
+  .wdL{animation:wvDrift 17s var(--dl) ease-in-out infinite alternate;--a:16px}
+  .wdS{animation:wvDrift 11s var(--dl) ease-in-out infinite alternate;--a:11px}
+  .woL{animation:wvSwell 3.4s var(--dl) ease-in-out infinite alternate}
+  .woS{animation:wvSwell 2.3s var(--dl) ease-in-out infinite alternate}
+  @keyframes wvDrift{from{transform:translateX(calc(-1 * var(--a)))}to{transform:translateX(var(--a))}}
+  @keyframes wvSwell{from{transform:scaleY(1)}to{transform:translateY(-1px) scaleY(.35)}}
+/*CONTACT*/
+  /* Brief guidé : une étape à la fois (avec JS) ; sans JS, un formulaire simple d'un seul tenant */
+  .contact{grid-template-columns:.85fr 1.15fr;align-items:start}
+  .ct-facts{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1rem}
+  .ct-facts li{display:flex;align-items:flex-start;gap:.8rem;color:#e6edf6;font-size:1rem;line-height:1.5}
+  /* Mini-illustrations du contact : même trait que les illustrations du site (2 sur 44), structure claire sur fond marine, turquoise pour ce qui bouge */
+  .cti{flex:none;width:38px;height:38px;margin-top:-7px;overflow:visible;fill:none;stroke:#cfdced;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .cti *{transform-box:fill-box;transform-origin:center}
+  .cti .m{stroke:var(--mint)}
+  .cti .mf{fill:var(--mint);stroke:none}
+  .cti .mf0{fill:#cfdced;stroke:none}
+  .cti .lt{opacity:.45}
+  .cti .lt2{opacity:.6}
+  .cti .hole{fill:#0a1f42;stroke:var(--mint)}
+  .ct-facts:not(.run) .cti *{animation-play-state:paused!important}
+  /* Réponse : l'enveloppe part, revient, et la réponse s'affiche (boucle de 8 s) */
+  .cti-mail .env{animation:ctiEnv 8s ease-in-out infinite}
+  .cti-mail .rep{animation:ctiRep 8s ease-out infinite}
+  @keyframes ctiEnv{0%,14%{transform:none;opacity:1}32%,46%{transform:translate(13px,-7px) rotate(-10deg);opacity:0}47%{transform:translate(13px,5px);opacity:0}64%,100%{transform:none;opacity:1}}
+  @keyframes ctiRep{0%,62%{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}75%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+  /* Échange : on écrit dans une bulle, puis dans l'autre (boucle de 6 s) */
+  .cti-chat .typ circle{animation:ctiDot 1s ease-in-out infinite}
+  .cti-chat .typ circle:nth-child(2){animation-delay:.15s}
+  .cti-chat .typ circle:nth-child(3){animation-delay:.3s}
+  @keyframes ctiDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-2px);opacity:1}}
+  .cti-chat .ta,.cti-chat .tb{opacity:0}
+  .cti-chat .ta{animation:ctiTA 6s linear infinite}
+  .cti-chat .xa{animation:ctiXA 6s linear infinite}
+  .cti-chat .tb{animation:ctiTB 6s linear infinite}
+  .cti-chat .xb{animation:ctiXB 6s linear infinite}
+  @keyframes ctiTA{0%,30%{opacity:1}33%,100%{opacity:0}}
+  @keyframes ctiXA{0%,31%{opacity:0}35%,95%{opacity:.6}100%{opacity:0}}
+  @keyframes ctiTB{0%,38%{opacity:0}41%,68%{opacity:1}71%,100%{opacity:0}}
+  @keyframes ctiXB{0%,69%{opacity:0}73%,95%{opacity:1}100%{opacity:0}}
+  /* Horloge : heure réelle de Saint-Barthélemy, trotteuse turquoise */
+  .cti-clock .hh,.cti-clock .mm,.cti-clock .ss{transform-box:view-box;transform-origin:22px 22px}
+  .cti-clock:not(.live) .ss{display:none}
+  .cti-clock .ss{animation:ctiSec 60s linear infinite}
+  @keyframes ctiSec{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .cti *{animation:none!important}
+    .cti-clock .ss{display:none}
+  }
+  .ct-mail{font-size:.92rem;margin-top:1.6rem}
+  .ct-mail a{color:#fff}
+  .bf-wrap{min-width:0}
+  .brief,.bf-done{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(1.3rem,3vw,1.9rem)}
+  .bf-done{display:none}
+  .bf-done.show{display:block}
+  .bf-nojs{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(1.3rem,3vw,1.9rem)}
+  .bf-nojs a{color:#fff}
+  .bf-nojs ul{margin:.7rem 0 0;padding-left:1.1rem;color:#aabdd6;line-height:1.6}
+  .bf-nojs li+li{margin-top:.35rem}
+  .bf-done-t,.bf-status-t{font:700 1.25rem 'Space Grotesk',sans-serif;color:#fff!important;margin-bottom:.4rem}
+  .bf-done-t::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--mint);margin-right:.6rem;vertical-align:.08em}
+  .bf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .bf-prog,.bf-bar{display:none}
+  .bf-js .bf-prog{display:block;font:600 .72rem 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)!important}
+  .bf-js .bf-bar{display:block;height:3px;background:rgba(255,255,255,.1);border-radius:3px;margin:.6rem 0 1.4rem;overflow:hidden}
+  .bf-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,.2));transition:transform .35s ease}
+  .bf-step{border:0;margin:0;padding:0;min-width:0}
+  .bf-step+.bf-step{margin-top:2.2rem}
+  .bf-js .bf-step{margin-top:0}
+  .bf-js .bf-step:not(.cur){display:none}
+  .bf-step:focus{outline:none}
+  .bf-step legend{font:600 1.2rem 'Space Grotesk',sans-serif;color:#fff;padding:0;margin-bottom:1rem}
+  .bf-opts{display:grid;gap:.55rem}
+  .bf-opt{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;min-height:48px;border:1px solid rgba(255,255,255,.16);border-radius:12px;cursor:pointer;color:#e6edf6;transition:border-color .2s,background .2s}
+  .bf-opt:hover{border-color:rgba(255,255,255,.36)}
+  .bf-opt:has(input:checked){border-color:var(--mint);background:rgba(42,210,197,.1)}
+  .bf-opt:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
+  .bf-opt input{appearance:none;flex:none;width:1.15rem;height:1.15rem;margin:0;border:2px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-content:center}
+  .bf-opt input::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--mint);transform:scale(0);transition:transform .15s}
+  .bf-opt input:checked{border-color:var(--mint)}
+  .bf-opt input:checked::before{transform:scale(1)}
+  .bf-opt input:focus-visible{outline:none}
+  .bf-err,.bf-ferr{color:#ffb8b8!important;font-size:.86rem;font-weight:400;margin-top:.6rem}
+  .bf-ferr{margin-top:.1rem}
+  .bf-recap{font-size:.86rem;color:#8ea3bf!important;margin:-.4rem 0 1rem}
+  .bf-recap:empty{display:none}
+  .bf-fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}
+  .bf-field{display:grid;gap:.35rem;align-content:start}
+  .bf-field.wide{grid-column:1/-1}
+  .bf-field label{font:600 .8rem 'Space Grotesk',sans-serif;letter-spacing:.03em;color:#cfdced}
+  .bf-field small{font-weight:400;color:#8ea3bf}
+  .bf-field input,.bf-field textarea{font:inherit;font-size:1rem;color:#fff;background:rgba(7,21,49,.55);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.65rem .85rem;min-height:46px;width:100%}
+  .bf-field textarea{resize:vertical;min-height:6.5rem}
+  .bf-field input:focus-visible,.bf-field textarea:focus-visible{outline:2px solid var(--mint);outline-offset:1px;border-color:transparent}
+  .bf-field [aria-invalid="true"]{border-color:#ff9a9a}
+  .bf-nav{display:none}
+  .bf-js .bf-nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1.4rem}
+  .bf-step:last-of-type .bf-nav{display:flex;justify-content:flex-end;gap:.7rem;margin-top:1.4rem}
+  .bf-js .bf-step:last-of-type .bf-nav{justify-content:space-between}
+  .bf-step:last-of-type .bf-nav [data-go]{display:none}
+  .bf-js .bf-step:last-of-type .bf-nav [data-go]{display:inline-flex}
+  .bf-btn{display:inline-flex;align-items:center;justify-content:center;font:600 .95rem 'Space Grotesk',sans-serif;padding:.75rem 1.35rem;min-height:46px;border-radius:12px;border:1px solid var(--line-dark);background:transparent;color:#fff;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .18s}
+  .bf-btn:hover{border-color:var(--mint)}
+  .bf-btn.main{background:var(--grad);border-color:transparent}
+  .bf-btn.main:hover{transform:translateY(-1px)}
+  .bf-btn[disabled]{opacity:.6;cursor:progress}
+  .bf-status{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:12px;border:1px solid rgba(255,154,154,.45);background:rgba(255,120,120,.08)}
+  .bf-status:focus{outline:none}
+  .bf-status-t{font-size:1.05rem}
+  .bf-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+  .bf-acts [hidden]{display:none}
+  .bf-copied{font-size:.84rem;margin-top:.5rem;color:var(--mint)!important}
+  .bf-copied:empty{display:none}
+  .bf-info{font-size:.8rem;line-height:1.6;color:#8ea3bf!important;margin-top:1.2rem}
+  .bf-info a{color:#fff}
+  @media (max-width:880px){
+    .contact{grid-template-columns:1fr}
+  }
+  @media (max-width:540px){
+    .bf-fields{grid-template-columns:1fr}
+    .bf-js .bf-nav .bf-btn{flex:1}
+    .bf-nav>span{display:none}
+    .bf-js .bf-nav [data-go=back]{flex:0 0 auto}
+    .bf-js .bf-step:last-of-type .bf-nav{flex-direction:column-reverse;align-items:stretch}
+  }
