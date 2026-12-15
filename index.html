@@ -316,15 +316,16 @@
   @keyframes mapFade{from{opacity:0}}
   @keyframes islOn{from{opacity:.15}}
   @keyframes flash{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
-  .isl-card{position:absolute;z-index:2;width:min(15rem,78%);background:#fff;color:var(--ink);border-radius:14px;padding:.85rem 1rem .9rem;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);line-height:1.45;animation:cardIn .18s ease-out}
+  .isl-card{position:absolute;z-index:2;width:max-content;max-width:min(17rem,calc(100% - 8px));background:#fff;color:var(--ink);border-radius:14px;padding:.85rem 1rem .9rem;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);line-height:1.45;animation:cardIn .18s ease-out}
   .isl-card[hidden]{display:none}
   @keyframes cardIn{from{opacity:0}}
   .isl-card p{margin:0}
   .isl-card .ic-name{font:700 1rem 'Space Grotesk',sans-serif}
-  .isl-card .ic-state{display:flex;align-items:center;gap:.45rem;margin-top:.2rem;font-size:.84rem;color:var(--muted)}
-  .isl-card .ic-state::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#b8c2cf}
+  .isl-card .ic-state{display:flex;align-items:flex-start;gap:.45rem;margin-top:.2rem;font-size:.84rem;color:var(--muted)}
+  .isl-card .ic-state::before{content:"";flex:none;margin-top:.42em;width:.5rem;height:.5rem;border-radius:50%;background:#b8c2cf}
   .isl-card.on .ic-state::before{background:var(--mint)}
-  .isl-card .ic-link{display:inline-block;margin-top:.5rem;font:600 .86rem 'Space Grotesk',sans-serif;color:var(--cyan);text-decoration:none}
+  .isl-card .ic-link{display:inline-flex;align-items:center;gap:.3em;margin-top:.5rem;font:600 .86rem 'Space Grotesk',sans-serif;color:var(--cyan);text-decoration:none}
+  .isl-card .ic-link svg{flex:none;width:.78em;height:.78em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .isl-card .ic-link:hover{color:var(--deep)}
   .isl-card .ic-link[hidden]{display:none}
   /* Mer animée : quinze vagues de deux tailles, dérive horizontale lente + ondulation, vitesses selon la taille */
@@ -704,8 +705,8 @@
           <h2>L'arc antillais,<br>île après île.</h2>
           <p>Pulse est ouverte à Saint-Barthélemy et Saint-Martin, et poursuit sa route le long de l'arc des Petites Antilles — chaque île aura sa propre application et sa propre communauté.</p>
           <ul class="isl-list" aria-label="Îles Pulse">
-            <li class="on" data-i="sxm"><span class="dot" aria-hidden="true"></span><a href="https://pulse-sxm.com" target="_blank" rel="noopener">Saint-Martin<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">En service · lancé en oct. 2026</span></li>
-            <li class="on" data-i="sbh"><span class="dot" aria-hidden="true"></span><a href="https://pulse-sbh.com" target="_blank" rel="noopener">Saint-Barthélemy<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">En service · lancé en sept. 2026</span></li>
+            <li class="on" data-i="sxm"><span class="dot" aria-hidden="true"></span><a href="https://pulse-sxm.com" target="_blank" rel="noopener">Saint-Martin<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">En service depuis oct. 2026</span></li>
+            <li class="on" data-i="sbh"><span class="dot" aria-hidden="true"></span><a href="https://pulse-sbh.com" target="_blank" rel="noopener">Saint-Barthélemy<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">En service depuis sept. 2026</span></li>
             <li data-i="glp"><span class="dot" aria-hidden="true"></span><a href="https://pulse-glp.com" target="_blank" rel="noopener">Guadeloupe<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">À venir</span></li>
             <li data-i="mtq"><span class="dot" aria-hidden="true"></span><a href="https://pulse-mtq.com" target="_blank" rel="noopener">Martinique<span class="sr"> — site Pulse, nouvel onglet</span></a><span class="st">À venir</span></li>
           </ul>
@@ -895,7 +896,7 @@
   (()=>{
     const fig = document.querySelector('.dp-chart');
     if (!fig) return;
-    const card = fig.querySelector('.isl-card'), svg = fig.querySelector('svg'), vb = svg.viewBox.baseVal;
+    const card = fig.querySelector('.isl-card');
     const rows = new Map([...document.querySelectorAll('.isl-list li')].map(li => [li.dataset.i, li]));
     const isles = new Map([...fig.querySelectorAll('.pi')].map(g => [g.dataset.i, g]));
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) fig.classList.add('go');
@@ -917,19 +918,21 @@
       card.querySelector('.ic-name').textContent = a.firstChild.textContent;
       card.querySelector('.ic-state').textContent = li.querySelector('.st').textContent;
       link.hidden = !a.href;
-      if (a.href) { link.href = a.href; link.textContent = a.hostname + ' ↗'; }
+      if (a.href) { link.href = a.href; link.textContent = a.hostname; link.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>'); }
       card.hidden = false;
-      // Fiche à côté de l'île, sinon dessous ou dessus, de plus en plus loin : la première place qui tient dans le cadre sans cacher une autre île
-      const fr = fig.getBoundingClientRect(), sr = svg.getBoundingClientRect(), k = sr.width / vb.width, ox = sr.left - fr.left, oy = sr.top - fr.top;
-      const W = fr.width, H = fr.height, cw = card.offsetWidth, ch = card.offsetHeight, cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-      const at = e => ({ x: ox + e.dataset.x * k, y: oy + e.dataset.y * k, r: e.dataset.r * k });
-      const c = at(g), others = [...isles.values()].filter(e => e !== g).map(at);
-      const cx = cl(c.x - cw / 2, 4, W - cw - 4);
-      const spots = [[g.dataset.x > vb.width / 2 ? c.x - c.r - 8 - cw : c.x + c.r + 8, c.y - ch / 2], [cx, c.y + c.r + 8], [cx, c.y - c.r - 8 - ch]];
-      const fits = ([l, t]) => l >= 4 && l + cw <= W - 4 && t >= 0 && t + ch <= H;
-      const free = ([l, t]) => others.every(o => o.x + o.r < l || o.x - o.r > l + cw || o.y + o.r < t || o.y - o.r > t + ch);
-      for (let d = 4; d < H; d += 6) for (const l of [spots[0][0], cx, 4, W - cw - 4]) spots.push([l, c.y + c.r + d], [l, c.y - c.r - d - ch]);
-      const [left, top] = spots.find(p => fits(p) && free(p)) || spots.find(fits) || [cx, cl(c.y + c.r + 8, 0, H - ch)];
+      // Fiche au plus près de l'île, sans couvrir l'île choisie ni son libellé (priorité), ni les autres îles et libellés
+      const fr = fig.getBoundingClientRect(), W = fr.width, H = fr.height, cw = card.offsetWidth, ch = card.offsetHeight;
+      const box = e => [...e.querySelectorAll('.land, .aL, .aD')].map(n => { const r = n.getBoundingClientRect(); return { l: r.left - fr.left - 6, t: r.top - fr.top - 6, r: r.right - fr.left + 6, b: r.bottom - fr.top + 6 }; });
+      const lr = g.querySelector('.land').getBoundingClientRect(), gx = (lr.left + lr.right) / 2 - fr.left, gy = (lr.top + lr.bottom) / 2 - fr.top;
+      const mine = box(g), rest = [...isles.values()].filter(e => e !== g).flatMap(box);
+      const over = (a, l, t) => Math.max(0, Math.min(a.r, l + cw) - Math.max(a.l, l)) * Math.max(0, Math.min(a.b, t + ch) - Math.max(a.t, t));
+      let left = 4, top = 0, best = Infinity;
+      for (let t = 0; t <= H - ch; t += 4) for (let l = 4; l <= W - cw - 4; l += 4) {
+        let s = Math.hypot(l + cw / 2 - gx, t + ch / 2 - gy);
+        for (const a of mine) s += 1e6 * over(a, l, t);
+        for (const a of rest) s += 1e3 * over(a, l, t);
+        if (s < best) { best = s; left = l; top = t; }
+      }
       card.style.left = left + 'px'; card.style.top = top + 'px';
     };
     const later = () => { clearTimeout(timer); timer = setTimeout(close, 280); };
