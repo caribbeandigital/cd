@@ -65,7 +65,7 @@ const L = {
     ],
     listLabel: 'Pulse islands', newTab: ' — Pulse website, new tab', hint: 'Hover over or tap an island on the map',
     lead: 'Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.',
-    facts: ['Reply within 2 business days', 'Conversation by video call or in person in Saint Barthélemy'],
+    facts: ['Reply within 2 business days', 'Meet by video call or in person in Saint Barthélemy'],
     timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: 'It’s %t in Saint\u00a0Barthélemy',
     steps: [
       ['projet', 'Your project', ['Web or mobile app', 'Internal tool for my business', 'Consulting and guidance', 'AI and automation', 'Other']],
