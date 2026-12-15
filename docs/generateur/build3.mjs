@@ -218,6 +218,8 @@ function pageEnd(page, t) {
   page = once(page, '"identifier":"SIREN 107208373"', '"identifier":{"@type":"PropertyValue","propertyID":"RCS Basse-Terre","value":"107 208 373"}', 'ld identifier');
   page = page.replace(/  footer\{padding:2\.8rem 0 3\.4rem\}\n[\s\S]*?  \.foot \.legal a\{[^\n]*\n/, () => footCss);
   page = once(page, 'padding:clamp(4.2rem,9vw,7.5rem) 0 clamp(4rem,8.5vw,7rem);', 'padding:clamp(4.2rem,9vw,7.5rem) 0 clamp(4rem,9vw,7rem);', 'hero padding');
+  // La bande blanche de Pulse était trop proche du blanc cassé : la section prend le fond de la page, la carte blanche s'en détache
+  page = once(page, '  .pulse-section{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n', '', 'pulse band');
   page = once(page, '<section id="contact" style="padding-top:0">', '<section id="contact" class="sec-contact">', 'contact section');
   const old = page.match(/<footer>[\s\S]*?<\/footer>/)[0];
   const logo = once(once(old.match(/    <svg [\s\S]*?<\/svg>/)[0], 'letter-spacing="3" fill="#12304f"', 'letter-spacing="3" fill="#f6f5f1"', 'ft logo'), 'letter-spacing="6.3" fill="#1795c9"', 'letter-spacing="6.3" fill="#2ad2c5"', 'ft logo')
