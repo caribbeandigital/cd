@@ -28,7 +28,7 @@ const L = {
     ],
     listLabel: 'Îles Pulse', newTab: ' — site Pulse, nouvel onglet', hint: 'Survolez ou touchez une île sur la carte',
     lead: 'Un projet ? Quatre questions rapides, puis vos coordonnées : votre demande nous arrive déjà structurée. Partenariats, presse ou simple curiosité : écrivez-nous directement.',
-    facts: ['Réponse sous 2 jours ouvrés', 'Échange en visio ou sur place à Saint-Barthélemy'],
+    facts: ['Réponse sous 48\u00a0h', 'Échange en visio ou sur place à Saint-Barthélemy'],
     timeNoJs: 'Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année', time: 'Il est %t à Saint-Barthélemy',
     steps: [
       ['projet', 'Votre projet', ['Application web ou mobile', 'Outil interne pour mon entreprise', 'Conseil et accompagnement', 'IA et automatisation', 'Autre']],
@@ -65,7 +65,7 @@ const L = {
     ],
     listLabel: 'Pulse islands', newTab: ' — Pulse website, new tab', hint: 'Hover over or tap an island on the map',
     lead: 'Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.',
-    facts: ['Reply within 2 business days', 'Meet by video call or in person in Saint Barthélemy'],
+    facts: ['Reply within 48 hours', 'Meet by video call or in person in Saint Barthélemy'],
     timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: 'It’s %t in Saint\u00a0Barthélemy',
     steps: [
       ['projet', 'Your project', ['Web or mobile app', 'Internal tool for my business', 'Consulting and guidance', 'AI and automation', 'Other']],
