@@ -241,7 +241,7 @@ ${brief(t, endpoint, demo)}
 // Contrat v2 (docs/contrat-brief-v2.md du dépôt). L'adresse est fournie par cd-facturation, par exemple
 // 'https://cd-brief.<sous-domaine>.workers.dev/'. C'est le seul endroit où la renseigner (ou variable BRIEF_ENDPOINT).
 // Vide : l'accueil garde la carte seule et la section contact actuelle ; le brief reste sur la démo.
-const BRIEF_ENDPOINT = '';
+const BRIEF_ENDPOINT = 'https://cd-brief.caribbean-digital.workers.dev/';
 const ENDPOINT = process.env.BRIEF_ENDPOINT || BRIEF_ENDPOINT;
 // Accueil : carte seule tant que l'adresse d'envoi du brief n'existe pas
 const FULL = Boolean(ENDPOINT);

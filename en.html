@@ -367,6 +367,125 @@
   .contact-line a:hover{color:var(--mint)}
   .contact-line .v{color:#e6edf6;font-size:1rem}
 
+  /* Brief guidé : une étape à la fois (avec JS) ; sans JS, un formulaire simple d'un seul tenant */
+  .contact{grid-template-columns:.85fr 1.15fr;align-items:start}
+  .ct-facts{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1rem}
+  .ct-facts li{display:flex;align-items:flex-start;gap:.8rem;color:#e6edf6;font-size:1rem;line-height:1.5}
+  /* Mini-illustrations du contact : même trait que les illustrations du site (2 sur 44), structure claire sur fond marine, turquoise pour ce qui bouge */
+  .cti{flex:none;width:38px;height:38px;margin-top:-7px;overflow:visible;fill:none;stroke:#cfdced;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .cti *{transform-box:fill-box;transform-origin:center}
+  .cti .m{stroke:var(--mint)}
+  .cti .mf{fill:var(--mint);stroke:none}
+  .cti .mf0{fill:#cfdced;stroke:none}
+  .cti .lt{opacity:.45}
+  .cti .lt2{opacity:.6}
+  .cti .hole{fill:#0a1f42;stroke:var(--mint)}
+  .ct-facts:not(.run) .cti *{animation-play-state:paused!important}
+  /* Réponse : l'enveloppe part, revient, et la réponse s'affiche (boucle de 8 s) */
+  .cti-mail .env{animation:ctiEnv 8s ease-in-out infinite}
+  .cti-mail .rep{animation:ctiRep 8s ease-out infinite}
+  @keyframes ctiEnv{0%,14%{transform:none;opacity:1}32%,46%{transform:translate(13px,-7px) rotate(-10deg);opacity:0}47%{transform:translate(13px,5px);opacity:0}64%,100%{transform:none;opacity:1}}
+  @keyframes ctiRep{0%,62%{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}75%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+  /* Échange : on écrit dans une bulle, puis dans l'autre (boucle de 6 s) */
+  .cti-chat .typ circle{animation:ctiDot 1s ease-in-out infinite}
+  .cti-chat .typ circle:nth-child(2){animation-delay:.15s}
+  .cti-chat .typ circle:nth-child(3){animation-delay:.3s}
+  @keyframes ctiDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-2px);opacity:1}}
+  .cti-chat .ta,.cti-chat .tb{opacity:0}
+  .cti-chat .ta{animation:ctiTA 6s linear infinite}
+  .cti-chat .xa{animation:ctiXA 6s linear infinite}
+  .cti-chat .tb{animation:ctiTB 6s linear infinite}
+  .cti-chat .xb{animation:ctiXB 6s linear infinite}
+  @keyframes ctiTA{0%,30%{opacity:1}33%,100%{opacity:0}}
+  @keyframes ctiXA{0%,31%{opacity:0}35%,95%{opacity:.6}100%{opacity:0}}
+  @keyframes ctiTB{0%,38%{opacity:0}41%,68%{opacity:1}71%,100%{opacity:0}}
+  @keyframes ctiXB{0%,69%{opacity:0}73%,95%{opacity:1}100%{opacity:0}}
+  /* Horloge : heure réelle de Saint-Barthélemy, trotteuse turquoise */
+  .cti-clock .hh,.cti-clock .mm,.cti-clock .ss{transform-box:view-box;transform-origin:22px 22px}
+  .cti-clock:not(.live) .ss{display:none}
+  .cti-clock .ss{animation:ctiSec 60s linear infinite}
+  @keyframes ctiSec{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .cti *{animation:none!important}
+    .cti-clock .ss{display:none}
+  }
+  .ct-mail{font-size:.92rem;margin-top:1.6rem}
+  .ct-mail a{color:#fff}
+  .bf-wrap{min-width:0}
+  .brief,.bf-done{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(1.3rem,3vw,1.9rem)}
+  .bf-done{display:none}
+  .bf-done.show{display:block}
+  .bf-nojs{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:18px;padding:clamp(1.3rem,3vw,1.9rem)}
+  .bf-nojs a{color:#fff}
+  .bf-nojs ul{margin:.7rem 0 0;padding-left:1.1rem;color:#aabdd6;line-height:1.6}
+  .bf-nojs li+li{margin-top:.35rem}
+  .bf-done-t,.bf-status-t{font:700 1.25rem 'Space Grotesk',sans-serif;color:#fff!important;margin-bottom:.4rem}
+  .bf-done-t::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--mint);margin-right:.6rem;vertical-align:.08em}
+  .bf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .bf-prog,.bf-bar{display:none}
+  .bf-js .bf-prog{display:block;font:600 .72rem 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)!important}
+  .bf-js .bf-bar{display:block;height:3px;background:rgba(255,255,255,.1);border-radius:3px;margin:.6rem 0 1.4rem;overflow:hidden}
+  .bf-bar i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(var(--p,.2));transition:transform .35s ease}
+  .bf-step{border:0;margin:0;padding:0;min-width:0}
+  .bf-step+.bf-step{margin-top:2.2rem}
+  .bf-js .bf-step{margin-top:0}
+  .bf-js .bf-step:not(.cur){display:none}
+  .bf-step:focus{outline:none}
+  .bf-step legend{font:600 1.2rem 'Space Grotesk',sans-serif;color:#fff;padding:0;margin-bottom:1rem}
+  .bf-opts{display:grid;gap:.55rem}
+  .bf-opt{display:flex;align-items:center;gap:.8rem;padding:.75rem 1rem;min-height:48px;border:1px solid rgba(255,255,255,.16);border-radius:12px;cursor:pointer;color:#e6edf6;transition:border-color .2s,background .2s}
+  .bf-opt:hover{border-color:rgba(255,255,255,.36)}
+  .bf-opt:has(input:checked){border-color:var(--mint);background:rgba(42,210,197,.1)}
+  .bf-opt:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:2px}
+  .bf-opt input{appearance:none;flex:none;width:1.15rem;height:1.15rem;margin:0;border:2px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-content:center}
+  .bf-opt input::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--mint);transform:scale(0);transition:transform .15s}
+  .bf-opt input:checked{border-color:var(--mint)}
+  .bf-opt input:checked::before{transform:scale(1)}
+  .bf-opt input:focus-visible{outline:none}
+  .bf-err,.bf-ferr{color:#ffb8b8!important;font-size:.86rem;font-weight:400;margin-top:.6rem}
+  .bf-ferr{margin-top:.1rem}
+  .bf-recap{font-size:.86rem;color:#8ea3bf!important;margin:-.4rem 0 1rem}
+  .bf-recap:empty{display:none}
+  .bf-fields{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}
+  .bf-field{display:grid;gap:.35rem;align-content:start}
+  .bf-field.wide{grid-column:1/-1}
+  .bf-field label{font:600 .8rem 'Space Grotesk',sans-serif;letter-spacing:.03em;color:#cfdced}
+  .bf-field small{font-weight:400;color:#8ea3bf}
+  .bf-field input,.bf-field textarea{font:inherit;font-size:1rem;color:#fff;background:rgba(7,21,49,.55);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.65rem .85rem;min-height:46px;width:100%}
+  .bf-field textarea{resize:vertical;min-height:6.5rem}
+  .bf-field input:focus-visible,.bf-field textarea:focus-visible{outline:2px solid var(--mint);outline-offset:1px;border-color:transparent}
+  .bf-field [aria-invalid="true"]{border-color:#ff9a9a}
+  .bf-nav{display:none}
+  .bf-js .bf-nav{display:flex;justify-content:space-between;gap:.7rem;margin-top:1.4rem}
+  .bf-step:last-of-type .bf-nav{display:flex;justify-content:flex-end;gap:.7rem;margin-top:1.4rem}
+  .bf-js .bf-step:last-of-type .bf-nav{justify-content:space-between}
+  .bf-step:last-of-type .bf-nav [data-go]{display:none}
+  .bf-js .bf-step:last-of-type .bf-nav [data-go]{display:inline-flex}
+  .bf-btn{display:inline-flex;align-items:center;justify-content:center;font:600 .95rem 'Space Grotesk',sans-serif;padding:.75rem 1.35rem;min-height:46px;border-radius:12px;border:1px solid var(--line-dark);background:transparent;color:#fff;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .18s}
+  .bf-btn:hover{border-color:var(--mint)}
+  .bf-btn.main{background:var(--grad);border-color:transparent}
+  .bf-btn.main:hover{transform:translateY(-1px)}
+  .bf-btn[disabled]{opacity:.6;cursor:progress}
+  .bf-status{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:12px;border:1px solid rgba(255,154,154,.45);background:rgba(255,120,120,.08)}
+  .bf-status:focus{outline:none}
+  .bf-status-t{font-size:1.05rem}
+  .bf-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+  .bf-acts [hidden]{display:none}
+  .bf-copied{font-size:.84rem;margin-top:.5rem;color:var(--mint)!important}
+  .bf-copied:empty{display:none}
+  .bf-info{font-size:.8rem;line-height:1.6;color:#8ea3bf!important;margin-top:1.2rem}
+  .bf-info a{color:#fff}
+  @media (max-width:880px){
+    .contact{grid-template-columns:1fr}
+  }
+  @media (max-width:540px){
+    .bf-fields{grid-template-columns:1fr}
+    .bf-js .bf-nav .bf-btn{flex:1}
+    .bf-nav>span{display:none}
+    .bf-js .bf-nav [data-go=back]{flex:0 0 auto}
+    .bf-js .bf-step:last-of-type .bf-nav{flex-direction:column-reverse;align-items:stretch}
+  }
+
   /* Footer */
   footer{padding:2.8rem 0 3.4rem}
   .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.4rem;align-items:center}
@@ -422,7 +541,7 @@
     html{scroll-behavior:auto}
     .px,.badge .live{animation:none}
     .halo{animation:none;opacity:.3;transform:scale(1.7)}
-    html.js .dp-chart *,.isl-card{animation:none!important;transition:none!important}
+    html.js .dp-chart *,.isl-card,.bf-bar i{animation:none!important;transition:none!important}
     html.js .reveal{opacity:1;transform:none;transition:none}
     .btn,.feature{transition:none}
     .wv{animation:none}
@@ -778,20 +897,113 @@
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="contact reveal">
-        <div>
+        <div class="ct-copy">
           <p class="eyebrow sg">Contact</p>
           <h2>Write to us.</h2>
-          <p>Partnerships, press, institutions or plain curiosity: we reply from Saint Barthélemy.</p>
+          <p>Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.</p>
+          <ul class="ct-facts">
+            <li><svg class="cti cti-mail" viewBox="0 0 44 44" aria-hidden="true"><g class="env"><rect x="8" y="13" width="26" height="18" rx="3"/><path d="M9.5 15 21 23.5 32.5 15"/></g><g class="rep"><circle class="hole" cx="33" cy="30" r="6.5"/><path class="m" d="M36 30h-6.2m2.4-2.6L29.6 30l2.6 2.6"/></g></svg><span>Reply within 2 business days</span></li>
+            <li><svg class="cti cti-chat" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H13l-5 4v-4H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><g class="typ ta"><circle class="mf0" cx="10" cy="13" r="1.5"/><circle class="mf0" cx="15" cy="13" r="1.5"/><circle class="mf0" cx="20" cy="13" r="1.5"/></g><path class="txt xa lt2" d="M8.5 11h13M8.5 15h8"/><path class="m" d="M38 24H20a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h11l5 4v-4h2a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3z"/><g class="typ tb"><circle class="mf" cx="24" cy="30.5" r="1.5"/><circle class="mf" cx="29" cy="30.5" r="1.5"/><circle class="mf" cx="34" cy="30.5" r="1.5"/></g><path class="txt xb m" d="M21.5 28.5h14M21.5 32.5h9"/></svg><span>First conversation free, by video call or in person in Saint Barthélemy</span></li>
+            <li><svg class="cti cti-clock" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16.5"/><path class="lt" d="M22 8.5v2.5M35.5 22H33M22 35.5V33M8.5 22H11"/><path class="hh" d="M22 22v-7.5"/><path class="mm" d="M22 22V10.5"/><path class="m ss" d="M22 25.5V9.5"/><circle class="mf" cx="22" cy="22" r="1.9"/></svg><span class="ct-time">Saint Barthélemy runs on Atlantic time (UTC−4) all year round</span></li>
+          </ul>
+          <p class="ct-mail">Prefer to write directly? <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a></p>
         </div>
-        <div class="contact-card">
-          <div class="contact-line">
-            <div class="k">Email</div>
-            <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a>
+        <div class="bf-wrap">
+          <div class="bf-done" id="merci" tabindex="-1">
+            <p class="bf-done-t">Thank you — it’s on its way.</p>
+            <p>We have received your request and will reply to the address you gave.</p>
           </div>
-          <div class="contact-line">
-            <div class="k">Address</div>
-            <div class="v">97133 Saint-Barthélemy</div>
-          </div>
+          <noscript><style>.brief{display:none}</style><div class="bf-nojs">
+            <p class="bf-done-t">Write to us at <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a></p>
+            <p>For a quick, accurate reply, please mention:</p>
+            <ul><li>the type of project: web or mobile app, internal tool, consulting, AI and automation…</li><li>where you are at: an idea, a written specification, an existing tool</li><li>your timing and budget in mind, even a rough one</li><li>your name, company and phone number if you would like a call back</li></ul>
+          </div></noscript>
+          <form class="brief" name="brief" data-endpoint="https://cd-brief.caribbean-digital.workers.dev/">
+            <input type="hidden" name="langue" value="en">
+            <p class="bf-hp" aria-hidden="true"><label>Leave this field empty <input name="site_web" tabindex="-1" autocomplete="off"></label></p>
+            <p class="bf-prog" aria-live="polite"></p>
+            <div class="bf-bar" aria-hidden="true"><i></i></div>
+            <fieldset class="bf-step" tabindex="-1" aria-describedby="bf-e0">
+              <legend>Your project</legend>
+              <div class="bf-opts">
+                <label class="bf-opt"><input type="radio" name="projet" value="Application web ou mobile" required><span>Web or mobile app</span></label>
+                <label class="bf-opt"><input type="radio" name="projet" value="Outil interne pour mon entreprise" required><span>Internal tool for my business</span></label>
+                <label class="bf-opt"><input type="radio" name="projet" value="Conseil et accompagnement" required><span>Consulting and guidance</span></label>
+                <label class="bf-opt"><input type="radio" name="projet" value="IA et automatisation" required><span>AI and automation</span></label>
+                <label class="bf-opt"><input type="radio" name="projet" value="Autre" required><span>Other</span></label>
+              </div>
+              <p class="bf-err" id="bf-e0" hidden></p>
+              <div class="bf-nav"><span></span><button type="button" class="bf-btn main" data-go="next">Continue</button></div>
+            </fieldset>
+            <fieldset class="bf-step" tabindex="-1" aria-describedby="bf-e1">
+              <legend>Where are you at?</legend>
+              <div class="bf-opts">
+                <label class="bf-opt"><input type="radio" name="stade" value="Une idée" required><span>An idea</span></label>
+                <label class="bf-opt"><input type="radio" name="stade" value="Un cahier des charges" required><span>A written specification</span></label>
+                <label class="bf-opt"><input type="radio" name="stade" value="Un outil existant à reprendre ou à améliorer" required><span>An existing tool to take over or improve</span></label>
+              </div>
+              <p class="bf-err" id="bf-e1" hidden></p>
+              <div class="bf-nav"><button type="button" class="bf-btn" data-go="back">Back</button><button type="button" class="bf-btn main" data-go="next">Continue</button></div>
+            </fieldset>
+            <fieldset class="bf-step" tabindex="-1" aria-describedby="bf-e2">
+              <legend>When for?</legend>
+              <div class="bf-opts">
+                <label class="bf-opt"><input type="radio" name="delai" value="Moins de 3 mois" required><span>Within 3 months</span></label>
+                <label class="bf-opt"><input type="radio" name="delai" value="3 à 6 mois" required><span>3 to 6 months</span></label>
+                <label class="bf-opt"><input type="radio" name="delai" value="Pas d'urgence" required><span>No rush</span></label>
+              </div>
+              <p class="bf-err" id="bf-e2" hidden></p>
+              <div class="bf-nav"><button type="button" class="bf-btn" data-go="back">Back</button><button type="button" class="bf-btn main" data-go="next">Continue</button></div>
+            </fieldset>
+            <fieldset class="bf-step" tabindex="-1" aria-describedby="bf-e3">
+              <legend>Budget in mind</legend>
+              <div class="bf-opts">
+                <label class="bf-opt"><input type="radio" name="budget" value="Je ne sais pas encore" required><span>Not sure yet</span></label>
+                <label class="bf-opt"><input type="radio" name="budget" value="Moins de 5 000 €" required><span>Under €5,000</span></label>
+                <label class="bf-opt"><input type="radio" name="budget" value="5 000 à 15 000 €" required><span>€5,000 to €15,000</span></label>
+                <label class="bf-opt"><input type="radio" name="budget" value="15 000 à 40 000 €" required><span>€15,000 to €40,000</span></label>
+                <label class="bf-opt"><input type="radio" name="budget" value="Plus de 40 000 €" required><span>Over €40,000</span></label>
+              </div>
+              <p class="bf-err" id="bf-e3" hidden></p>
+              <div class="bf-nav"><button type="button" class="bf-btn" data-go="back">Back</button><button type="button" class="bf-btn main" data-go="next">Continue</button></div>
+            </fieldset>
+            <fieldset class="bf-step" tabindex="-1">
+              <legend>Your details</legend>
+              <p class="bf-recap"></p>
+              <div class="bf-fields">
+                <div class="bf-field">
+                  <label for="bf-nom">Name</label>
+                  <input id="bf-nom" name="nom" type="text" autocomplete="name" required aria-describedby="bf-xnom">
+                  <p class="bf-ferr" id="bf-xnom" hidden></p>
+                </div>
+                <div class="bf-field">
+                  <label for="bf-societe">Company <small>(optional)</small></label>
+                  <input id="bf-societe" name="societe" type="text" autocomplete="organization">
+                </div>
+                <div class="bf-field">
+                  <label for="bf-email">Email</label>
+                  <input id="bf-email" name="email" type="email" autocomplete="email" required aria-describedby="bf-xemail" inputmode="email">
+                  <p class="bf-ferr" id="bf-xemail" hidden></p>
+                </div>
+                <div class="bf-field">
+                  <label for="bf-telephone">Phone <small>(optional)</small></label>
+                  <input id="bf-telephone" name="telephone" type="tel" autocomplete="tel">
+                </div>
+                <div class="bf-field wide">
+                  <label for="bf-message">A few words about your project <small>(optional)</small></label>
+                  <textarea id="bf-message" name="message" rows="4"></textarea>
+                </div>
+              </div>
+              <div class="bf-nav"><button type="button" class="bf-btn" data-go="back">Back</button><button type="submit" class="bf-btn main">Send my request</button></div>
+              <div class="bf-status" role="alert" tabindex="-1" hidden>
+                <p class="bf-status-t">Sending failed.</p>
+                <p class="bf-status-p">Your answers are kept. You can try again, or send them to contact@caribbean-digital.fr — the message is already written.</p>
+                <div class="bf-acts"><button type="submit" class="bf-btn main bf-retry">Try again</button><a class="bf-btn bf-mail" href="mailto:contact@caribbean-digital.fr">Send by email</a><button type="button" class="bf-btn bf-copy">Copy the message</button></div>
+                <p class="bf-copied" aria-live="polite"></p>
+              </div>
+              <p class="bf-info">Your answers are only used to reply to your request — no marketing, no resale. <a href="mentions-legales.html">Details in the legal notice (French)</a>.</p>
+            </fieldset>
+          </form>
         </div>
       </div>
     </div>
@@ -953,6 +1165,176 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   })();
 
+  // Brief guidé : une étape à la fois, retour possible, envoi JSON (contrat v2, avec jeton de délai), repli par e-mail
+  (()=>{
+    const f = document.querySelector('form.brief');
+    if (!f) return;
+    const T = {"step":"Step %1 of %2","pick":"Please choose an answer to continue.","time":"It’s %t in Saint Barthélemy","lang":"en","eName":"Please enter your name.","eEmail":"Please enter a valid email address.","send":"Send my request","sending":"Sending…","recap":"Your brief","copied":"Message copied.","subject":"Project brief","keys":{"projet":"Project","stade":"Stage","delai":"Timing","budget":"Budget","nom":"Name","societe":"Company","email":"Email","telephone":"Phone","message":"Message"},"failT":"Sending failed.","failP":"Your answers are kept. You can try again, or send them to contact@caribbean-digital.fr — the message is already written.","busyT":"Our form is very busy right now.","busyP":"Your answers are kept. Please send them to contact@caribbean-digital.fr — the message is already written."};
+    const steps = [...f.querySelectorAll('.bf-step')], last = steps.length - 1;
+    const prog = f.querySelector('.bf-prog'), bar = f.querySelector('.bf-bar i');
+    const status = f.querySelector('.bf-status'), done = document.getElementById('merci');
+    const t0 = performance.now();
+    let n = 0;
+    f.noValidate = true;
+    f.classList.add('bf-js');
+    const label = input => input.closest('label').textContent.trim();
+    const show = (i, focus) => {
+      n = i;
+      steps.forEach((s, k) => s.classList.toggle('cur', k === i));
+      prog.textContent = T.step.replace('%1', i + 1).replace('%2', steps.length);
+      bar.style.setProperty('--p', (i + 1) / steps.length);
+      if (i === last) f.querySelector('.bf-recap').textContent = T.recap + ' : ' + [...f.querySelectorAll('input[type=radio]:checked')].map(label).join(' · ');
+      if (focus) steps[i].focus();
+    };
+    const say = (el, msg) => { el.textContent = msg; el.hidden = !msg; };
+    const valid = i => {
+      const s = steps[i], radios = [...s.querySelectorAll('input[type=radio]')];
+      if (radios.length) {
+        const ok = radios.some(r => r.checked);
+        say(s.querySelector('.bf-err'), ok ? '' : T.pick);
+        if (!ok) radios[0].focus();
+        return ok;
+      }
+      let first = null;
+      for (const el of s.querySelectorAll('[required]')) {
+        const ok = el.value.trim() && el.checkValidity();
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        say(document.getElementById(el.getAttribute('aria-describedby')), ok ? '' : (el.type === 'email' ? T.eEmail : T.eName));
+        if (!ok && !first) first = el;
+      }
+      if (first) first.focus();
+      return !first;
+    };
+    const message = () => {
+      const d = new FormData(f), k = T.keys;
+      const line = name => d.get(name) ? `${k[name]} : ${d.get(name)}` : null;
+      return [...['projet', 'stade', 'delai', 'budget', 'nom', 'societe', 'email', 'telephone'].map(line).filter(Boolean),
+        d.get('message') ? `\n${k.message} :\n${d.get('message')}` : ''].join('\n').trim();
+    };
+    f.addEventListener('change', e => { if (e.target.type === 'radio') say(e.target.closest('.bf-step').querySelector('.bf-err'), ''); });
+    f.addEventListener('click', e => {
+      const b = e.target.closest('[data-go]');
+      if (!b) return;
+      if (b.dataset.go === 'back') show(n - 1, true);
+      else if (valid(n)) show(n + 1, true);
+    });
+    f.querySelector('.bf-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(message()); f.querySelector('.bf-copied').textContent = T.copied; } catch {}
+    });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (n < last) { if (valid(n)) show(n + 1, true); return; }
+      if (!valid(n)) return;
+      const ok = () => { f.hidden = true; done.classList.add('show'); done.focus(); };
+      // Robots : champ piège rempli, ou formulaire complété en moins de 5 s -> succès simulé, rien n'est envoyé
+      if (f.elements.site_web.value || performance.now() - t0 < 5000) return ok();
+      const btns = f.querySelectorAll('[type=submit]');
+      btns.forEach(b => { b.disabled = true; });
+      btns[0].textContent = T.sending;
+      const result = await send();
+      btns.forEach(b => { b.disabled = false; });
+      btns[0].textContent = T.send;
+      if (result === 'ok') return ok();
+      // Échec ou service saturé : les réponses restent à l'écran, l'e-mail prérempli prend le relais
+      const busy = result === 'sature';
+      status.querySelector('.bf-status-t').textContent = busy ? T.busyT : T.failT;
+      status.querySelector('.bf-status-p').textContent = busy ? T.busyP : T.failP;
+      status.querySelector('.bf-retry').hidden = busy;
+      status.querySelector('.bf-mail').classList.toggle('main', busy);
+      status.querySelector('.bf-mail').href = 'mailto:contact@caribbean-digital.fr?subject=' + encodeURIComponent(T.subject) + '&body=' + encodeURIComponent(message());
+      f.querySelector('.bf-copied').textContent = '';
+      status.hidden = false;
+      status.focus();
+    });
+    // Envoi en JSON vers l'adresse du service d'accueil des briefs (contrat v2).
+    // Un jeton de délai est demandé à la première réponse ; un seul renvoi automatique par cas (425 trop_tot, 422 jeton).
+    // Sans adresse : la page de démonstration simule le résultat (?envoi=ok|sature|erreur), l'accueil n'envoie rien.
+    const id = (crypto.randomUUID && crypto.randomUUID()) || Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const url = f.dataset.endpoint ? f.dataset.endpoint.replace(/\/?$/, '/') : '';
+    let tok = '', tokAt = 0, minS = 15, tokBusy = false, tokReq = null;
+    const payload = () => {
+      const d = new FormData(f), o = { version: 2, id_envoi: id, langue: d.get('langue'), page: location.origin + location.pathname };
+      for (const k of ['projet', 'stade', 'delai', 'budget', 'nom', 'societe', 'email', 'telephone', 'message']) o[k] = String(d.get(k) || '').trim();
+      o.piege = String(d.get('site_web') || '');
+      o.duree_s = Math.round((performance.now() - t0) / 1000);
+      o.jeton = tok;
+      return o;
+    };
+    const wait = s => new Promise(r => setTimeout(r, s * 1000));
+    const call = async (u, init) => {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+      try {
+        const r = await fetch(u, { ...init, headers: { Accept: 'application/json', ...init.headers }, credentials: 'omit', signal: ctl.signal });
+        let j = {};
+        try { j = await r.json(); } catch {}
+        return { s: r.status, j: j || {}, after: +r.headers.get('Retry-After') || 0 };
+      } catch { return { s: 0, j: {} }; } finally { clearTimeout(timer); }
+    };
+    // Jeton : une seule demande à la fois ; s'il manque, l'envoi retombe sur l'e-mail prérempli
+    const getTok = () => tokReq || (tokReq = call(url + 'jeton', { method: 'GET' }).then(r => {
+      tokReq = null;
+      tokBusy = r.s === 429;
+      if (r.s !== 200 || r.j.ok !== true || typeof r.j.jeton !== 'string' || !r.j.jeton) return false;
+      tok = r.j.jeton; tokAt = performance.now(); minS = Math.min(Math.max(+r.j.min_s || 15, 0), 60);
+      return true;
+    }));
+    const ripe = () => { const left = minS - (performance.now() - tokAt) / 1000; return left > 0 ? wait(left + .3) : null; };
+    // Une seule demande de jeton à la première réponse ; si elle échoue, une seule autre à l'envoi
+    let asked = false;
+    if (url) f.addEventListener('change', e => { if (e.target.type === 'radio' && !asked) { asked = true; getTok(); } });
+    const post = body => call(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const send = async () => {
+      if (!url) {
+        if (!('demo' in f.dataset)) return 'erreur';
+        await new Promise(r => setTimeout(r, 700));
+        const m = new URLSearchParams(location.search).get('envoi');
+        return ['sature', 'erreur'].includes(m) ? m : 'ok';
+      }
+      if (!tok) { if (tokReq) await tokReq; if (!tok && !(await getTok())) return tokBusy ? 'sature' : 'erreur'; }
+      await ripe();
+      const body = payload();
+      let r = await post(body);
+      if (r.s === 425 && r.j.erreur === 'trop_tot') {
+        // Trop tôt : attendre le délai indiqué, puis renvoyer le même corps, une fois
+        const s = +r.j.reessayer_dans || r.after || minS;
+        if (s <= 60) { await wait(s + .3); r = await post(body); }
+      } else if (r.s === 422 && r.j.erreur === 'jeton') {
+        // Jeton refusé : en redemander un, attendre son délai, renvoyer une fois
+        tok = '';
+        if (!(await getTok())) return tokBusy ? 'sature' : 'erreur';
+        await ripe();
+        r = await post(payload());
+      }
+      if (r.s >= 200 && r.s < 300 && r.j.ok === true) return 'ok';
+      if (r.s === 422 && r.j.erreur === 'jeton') tok = '';
+      return r.s === 429 ? 'sature' : 'erreur';
+    };
+    show(0, false);
+  })();
+
+  // Heure locale de Saint-Barthélemy (UTC−4 toute l'année, sans heure d'été), mise à jour à chaque minute
+  (()=>{
+    const el = document.querySelector('.ct-time');
+    if (!el) return;
+    const T = {"step":"Step %1 of %2","pick":"Please choose an answer to continue.","time":"It’s %t in Saint Barthélemy","lang":"en","eName":"Please enter your name.","eEmail":"Please enter a valid email address.","send":"Send my request","sending":"Sending…","recap":"Your brief","copied":"Message copied.","subject":"Project brief","keys":{"projet":"Project","stade":"Stage","delai":"Timing","budget":"Budget","nom":"Name","societe":"Company","email":"Email","telephone":"Phone","message":"Message"},"failT":"Sending failed.","failP":"Your answers are kept. You can try again, or send them to contact@caribbean-digital.fr — the message is already written.","busyT":"Our form is very busy right now.","busyP":"Your answers are kept. Please send them to contact@caribbean-digital.fr — the message is already written."}, clock = document.querySelector('.cti-clock'), hh = clock.querySelector('.hh'), mm = clock.querySelector('.mm'), ss = clock.querySelector('.ss');
+    const tick = () => {
+      const now = Date.now(), d = new Date(now - 4 * 36e5), h = d.getUTCHours(), m = d.getUTCMinutes(), p = n => String(n).padStart(2, '0');
+      el.textContent = T.time.replace('%t', T.lang === 'en' ? `${h % 12 || 12}:${p(m)} ${h < 12 ? 'am' : 'pm'}` : `${p(h)}:${p(m)}`);
+      hh.style.transform = `rotate(${(h % 12 + m / 60) * 30}deg)`;
+      mm.style.transform = `rotate(${m * 6}deg)`;
+      setTimeout(tick, 60000 - now % 60000 + 50);
+    };
+    // Trotteuse : animation CSS d'une minute, calée sur la seconde réelle
+    ss.style.animationDelay = -((Date.now() % 60000) / 1000) + 's';
+    clock.classList.add('live');
+    // Les mini-illustrations ne tournent que lorsqu'elles sont à l'écran et que l'onglet est visible
+    const facts = document.querySelector('.ct-facts');
+    let seen = false;
+    const run = () => facts.classList.toggle('run', seen && !document.hidden);
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(facts);
+    document.addEventListener('visibilitychange', run);
+    tick();
+  })();
 </script>
 
 </body>
