@@ -73,7 +73,11 @@
   @keyframes wvSwell{from{transform:scaleY(1)}to{transform:translateY(-1px) scaleY(.35)}}
 /*CONTACT*/
   /* Brief guidé : une étape à la fois (avec JS) ; sans JS, un formulaire simple d'un seul tenant */
-  .contact{grid-template-columns:.85fr 1.15fr;align-items:start}
+  /* Ordinateur : adresse directe sous la colonne de gauche ; empilé (≤ 880 px) : sous le brief */
+  .contact{grid-template-columns:.85fr 1.15fr;grid-template-rows:auto 1fr;row-gap:0;align-items:start}
+  .ct-copy{grid-column:1;grid-row:1}
+  .contact>.bf-wrap{grid-column:2;grid-row:1 / span 2}
+  .contact>.ct-mail{grid-column:1;grid-row:2}
   .ct-facts{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1rem}
   .ct-facts li{display:flex;align-items:flex-start;gap:.8rem;color:#e6edf6;font-size:1rem;line-height:1.5}
   /* Mini-illustrations du contact : même trait que les illustrations du site (2 sur 44), structure claire sur fond marine, turquoise pour ce qui bouge */
@@ -168,7 +172,8 @@
   .bf-js .bf-step:last-of-type .bf-nav [data-go]{display:inline-flex}
   .bf-btn{display:inline-flex;align-items:center;justify-content:center;font:600 .95rem 'Space Grotesk',sans-serif;padding:.75rem 1.35rem;min-height:46px;border-radius:12px;border:1px solid var(--line-dark);background:transparent;color:#fff;cursor:pointer;text-decoration:none;transition:border-color .2s,transform .18s}
   .bf-btn:hover{border-color:var(--mint)}
-  .bf-btn.main{background:var(--grad);border-color:transparent}
+  /* border-box : sinon le dégradé se répète sous la bordure transparente et laisse un liseré turquoise à gauche (net sur Safari iOS) */
+  .bf-btn.main{background:var(--grad) border-box;border-color:transparent}
   .bf-btn.main:hover{transform:translateY(-1px)}
   .bf-btn[disabled]{opacity:.6;cursor:progress}
   .bf-status{margin-top:1.2rem;padding:1rem 1.1rem;border-radius:12px;border:1px solid rgba(255,154,154,.45);background:rgba(255,120,120,.08)}
@@ -181,7 +186,9 @@
   .bf-info{font-size:.8rem;line-height:1.6;color:#8ea3bf!important;margin-top:1.2rem}
   .bf-info a{color:#fff}
   @media (max-width:880px){
-    .contact{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;grid-template-rows:none;row-gap:clamp(2rem,5vw,4rem)}
+    .ct-copy,.contact>.bf-wrap,.contact>.ct-mail{grid-column:auto;grid-row:auto}
+    .contact>.ct-mail{margin-top:-.4rem}
   }
   @media (max-width:540px){
     .bf-fields{grid-template-columns:1fr}

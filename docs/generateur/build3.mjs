@@ -28,7 +28,7 @@ const L = {
     ],
     listLabel: 'Îles Pulse', newTab: ' — site Pulse, nouvel onglet', hint: 'Survolez ou touchez une île sur la carte',
     lead: 'Un projet ? Quatre questions rapides, puis vos coordonnées : votre demande nous arrive déjà structurée. Partenariats, presse ou simple curiosité : écrivez-nous directement.',
-    facts: ['Réponse sous 2 jours ouvrés', 'Premier échange gratuit, en visio ou sur place à Saint-Barthélemy'],
+    facts: ['Réponse sous 2 jours ouvrés', 'Échange en visio ou sur place à Saint-Barthélemy'],
     timeNoJs: 'Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année', time: 'Il est %t à Saint-Barthélemy',
     steps: [
       ['projet', 'Votre projet', ['Application web ou mobile', 'Outil interne pour mon entreprise', 'Conseil et accompagnement', 'IA et automatisation', 'Autre']],
@@ -65,7 +65,7 @@ const L = {
     ],
     listLabel: 'Pulse islands', newTab: ' — Pulse website, new tab', hint: 'Hover over or tap an island on the map',
     lead: 'Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.',
-    facts: ['Reply within 2 business days', 'First conversation free, by video call or in person in Saint Barthélemy'],
+    facts: ['Reply within 2 business days', 'Conversation by video call or in person in Saint Barthélemy'],
     timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: 'It’s %t in Saint\u00a0Barthélemy',
     steps: [
       ['projet', 'Your project', ['Web or mobile app', 'Internal tool for my business', 'Consulting and guidance', 'AI and automation', 'Other']],
@@ -228,9 +228,9 @@ function patch(page, t, endpoint, demo, full = true) {
             <li><svg class="cti cti-chat" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H13l-5 4v-4H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><g class="typ ta"><circle class="mf0" cx="10" cy="13" r="1.5"/><circle class="mf0" cx="15" cy="13" r="1.5"/><circle class="mf0" cx="20" cy="13" r="1.5"/></g><path class="txt xa lt2" d="M8.5 11h13M8.5 15h8"/><path class="m" d="M38 24H20a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h11l5 4v-4h2a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3z"/><g class="typ tb"><circle class="mf" cx="24" cy="30.5" r="1.5"/><circle class="mf" cx="29" cy="30.5" r="1.5"/><circle class="mf" cx="34" cy="30.5" r="1.5"/></g><path class="txt xb m" d="M21.5 28.5h14M21.5 32.5h9"/></svg><span>${esc(t.facts[1])}</span></li>
             <li><svg class="cti cti-clock" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16.5"/><path class="lt" d="M22 8.5v2.5M35.5 22H33M22 35.5V33M8.5 22H11"/><path class="hh" d="M22 22v-7.5"/><path class="mm" d="M22 22V10.5"/><path class="m ss" d="M22 25.5V9.5"/><circle class="mf" cx="22" cy="22" r="1.9"/></svg><span class="ct-time">${esc(t.timeNoJs)}</span></li>
           </ul>
-          <p class="ct-mail">${esc(t.direct)} <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a></p>
         </div>
 ${brief(t, endpoint, demo)}
+        <p class="ct-mail">${esc(t.direct)} <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a></p>
       </div>\n`;
   page = once(page, contact, newContact, 'contact block');
   const last = page.lastIndexOf('</script>');
