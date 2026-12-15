@@ -24,5 +24,5 @@ for f in index.html en.html; do git -C <dépôt> show b4a4e84:$f > src/$f; done
 node <dépôt>/docs/generateur/build3.mjs src out
 ```
 
-`out/index.html` et `out/en.html` sont identiques aux pages en ligne au commit `7ea5d8f` (brief en ligne le 14/12/2026).
+`out/index.html` et `out/en.html` sont identiques à `index.html` et `en.html` du même commit. Le générateur pose aussi le pied de page, l’espace insécable du titre et les données structurées.
 Copier ensuite les pages voulues dans le dépôt : tout push sur `master` met le site en ligne.

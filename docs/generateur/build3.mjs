@@ -18,6 +18,9 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&
 // ---------------------------------------------------------------- texts
 const L = {
   fr: {
+    h1Old: 'pensé depuis les îles.', h1New: 'pensé depuis les&nbsp;îles.',
+    ftNav: 'Sections du site', ftLinks: [['societe', 'La société'], ['services', 'Expertises'], ['pulse', 'Pulse'], ['approche', 'Notre approche'], ['contact', 'Contact']],
+    ftPulse: 'Sites Pulse', ftPulseLinks: [['https://pulse-sxm.com', 'Pulse Saint-Martin'], ['https://pulse-sbh.com', 'Pulse Saint-Barthélemy']], ftTab: ' (nouvel onglet)',
     dataOld: "Les données sont hébergées dans l'Union européenne et ne sont ni vendues ni cédées.",
     dataNew: "Vos données ne sont ni vendues ni cédées, et nous ne collectons que le strict nécessaire.",
     islands: [
@@ -55,6 +58,9 @@ const L = {
     lang: 'fr',
   },
   en: {
+    h1Old: 'designed from the islands.', h1New: 'designed from the&nbsp;islands.',
+    ftNav: 'Site sections', ftLinks: [['societe', 'Company'], ['services', 'What we do'], ['pulse', 'Pulse'], ['approche', 'Our approach'], ['contact', 'Contact']],
+    ftPulse: 'Pulse websites', ftPulseLinks: [['https://pulse-sxm.com', 'Pulse Saint Martin'], ['https://pulse-sbh.com', 'Pulse Saint Barthélemy']], ftTab: ' (new tab)',
     dataOld: 'Data is hosted in the European Union and is never sold or shared.',
     dataNew: 'Your data is never sold or shared, and we only collect what we need.',
     islands: [
@@ -96,7 +102,7 @@ const L = {
 const VALUES = L.fr.steps.map(s => s[2]);
 
 // ---------------------------------------------------------------- CSS
-const css = readFileSync(join(here, 'v3.css'), 'utf8');
+const [css, footCss] = readFileSync(join(here, 'v3.css'), 'utf8').replace(/\r\n/g, '\n').split('/*FOOTER*/\n');
 
 // ---------------------------------------------------------------- map markup
 // Background waves: positions from waves.json (drift zones clear of islands, labels and route), two sizes.
@@ -198,11 +204,42 @@ const js = t => jsTpl.split('/*T*/{}').join(JSON.stringify({
   copied: t.copied, subject: t.subject, keys: t.keys, failT: t.failT, failP: t.failP, busyT: t.busyT, busyP: t.busyP,
 }));
 
+// ---------------------------------------------------------------- pied de page, titre, données structurées
+// La ligne légale et le logo viennent de la page source ; seuls les aplats du logo changent pour le fond marine.
+function pageEnd(page, t) {
+  page = once(page, t.h1Old + '</span></h1>', t.h1New + '</span></h1>', 'h1');
+  page = once(page, '"legalName":"Caribbean Digital SASU"', '"legalName":"Caribbean Digital"', 'ld legalName');
+  page = once(page, '"identifier":"SIREN 107208373"', '"identifier":{"@type":"PropertyValue","propertyID":"RCS Basse-Terre","value":"107 208 373"}', 'ld identifier');
+  page = page.replace(/  footer\{padding:2\.8rem 0 3\.4rem\}\n[\s\S]*?  \.foot \.legal a\{[^\n]*\n/, () => footCss);
+  page = once(page, '<section id="contact" style="padding-top:0">', '<section id="contact" class="sec-contact">', 'contact section');
+  const old = page.match(/<footer>[\s\S]*?<\/footer>/)[0];
+  const logo = once(once(old.match(/    <svg [\s\S]*?<\/svg>/)[0], 'letter-spacing="3" fill="#12304f"', 'letter-spacing="3" fill="#f6f5f1"', 'ft logo'), 'letter-spacing="6.3" fill="#1795c9"', 'letter-spacing="6.3" fill="#2ad2c5"', 'ft logo')
+    .split('stroke="#1795c9"').join('stroke="#2ad2c5"');
+  const legal = old.match(/    <p class="legal">[\s\S]*?<\/p>/)[0];
+  return once(page, old, `<footer>
+  <div class="wrap foot">
+${logo}
+    <nav class="ft-nav" aria-label="${esc(t.ftNav)}">
+      <ul>
+${t.ftLinks.map(([id, l]) => `        <li><a href="#${id}">${esc(l)}</a></li>`).join('\n')}
+      </ul>
+    </nav>
+    <nav class="ft-nav" aria-label="${esc(t.ftPulse)}">
+      <ul>
+${t.ftPulseLinks.map(([u, l]) => `        <li><a href="${u}" target="_blank" rel="noopener">${esc(l)}<span class="sr">${esc(t.ftTab)}</span></a></li>`).join('\n')}
+      </ul>
+    </nav>
+${legal}
+  </div>
+</footer>`, 'footer');
+}
+
 // ---------------------------------------------------------------- patch a page
 // full = carte + brief + colonne contact ; sinon carte seule (cas d'une adresse d'envoi vide)
 function patch(page, t, endpoint, demo, full = true) {
   // Phrase « Sobres avec vos données » : version neutre, validée avec les mentions légales du brief
   page = once(page, t.dataOld, t.dataNew, 'phrase données');
+  page = pageEnd(page, t);
   // CSS: deployment block (note -> waves) and contact block
   page = page.replace(/  \.dp-note\{[\s\S]*?  \.wv7\{[^\n]*\n/, () => css.split('/*CONTACT*/')[0]);
   if (full) page = once(page, '  .contact-line .v{color:#e6edf6;font-size:1rem}\n', '  .contact-line .v{color:#e6edf6;font-size:1rem}\n' + css.split('/*CONTACT*/')[1], 'contact css');
