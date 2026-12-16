@@ -191,6 +191,7 @@
     .contact>.ct-mail{margin-top:-.4rem}
   }
   @media (max-width:540px){
+    .ct-l2{display:block}
     .bf-fields{grid-template-columns:1fr}
     .bf-js .bf-nav .bf-btn{flex:1}
     .bf-nav>span{display:none}

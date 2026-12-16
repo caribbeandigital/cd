@@ -32,8 +32,8 @@ const L = {
     ],
     listLabel: 'Îles Pulse', newTab: ' — site Pulse, nouvel onglet', hint: 'Survolez ou touchez une île sur la carte',
     lead: 'Un projet ? Quatre questions rapides, puis vos coordonnées : votre demande nous arrive déjà structurée. Partenariats, presse ou simple curiosité : écrivez-nous directement.',
-    facts: ['Réponse sous 48\u00a0h', 'Échange en visio ou sur place à Saint-Barthélemy'],
-    timeNoJs: 'Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année', time: 'Il est %t à Saint-Barthélemy',
+    facts: ['Réponse sous 48\u00a0h', 'Échange en visio |ou sur place'],
+    timeNoJs: 'Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année', time: '%t à Saint-Barthélemy',
     steps: [
       ['projet', 'Votre projet', ['Application web ou mobile', 'Outil interne pour mon entreprise', 'Conseil et accompagnement', 'IA et automatisation', 'Autre']],
       ['stade', 'Où en êtes-vous ?', ['Une idée', 'Un cahier des charges', 'Un outil existant à reprendre ou à améliorer']],
@@ -73,8 +73,8 @@ const L = {
     ],
     listLabel: 'Pulse islands', newTab: ' — Pulse website, new tab', hint: 'Hover over or tap an island on the map',
     lead: 'Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.',
-    facts: ['Reply within 48 hours', 'Meet by video call or in person in Saint Barthélemy'],
-    timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: 'It’s %t in Saint Barthélemy',
+    facts: ['Reply within 48 hours', 'Video call or in person'],
+    timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: '%t in Saint Barthélemy',
     steps: [
       ['projet', 'Your project', ['Web or mobile app', 'Internal tool for my business', 'Consulting and guidance', 'AI and automation', 'Other']],
       ['stade', 'Where are you at?', ['An idea', 'A written specification', 'An existing tool to take over or improve']],
@@ -105,7 +105,7 @@ const VALUES = L.fr.steps.map(s => s[2]);
 
 // ---------------------------------------------------------------- noms composés
 // Jamais coupés en fin de ligne : <span class="nw">, et non U+2011, absent de certaines polices
-const nw = s => s.replace(/(Saint[- ](Barthélemy|Martin)|Basse-Terre)/g, '<span class="nw">$1</span>');
+const nw = s => s.replace(/(Saint[- ](?:Barthélemy|Martin)|Basse-Terre|[Éé]crivez-nous)/g, '<span class="nw">$1</span>');
 // Texte visible seulement : ni <head>, ni attributs, ni commentaires, scripts, styles ou SVG (qui ne revient pas à la ligne)
 function keepNames(page) {
   const at = page.indexOf('<body');
@@ -283,7 +283,7 @@ function patch(page, t, endpoint, demo, full = true) {
           <p>${esc(t.lead)}</p>
           <ul class="ct-facts">
             <li><svg class="cti cti-mail" viewBox="0 0 44 44" aria-hidden="true"><g class="env"><rect x="8" y="13" width="26" height="18" rx="3"/><path d="M9.5 15 21 23.5 32.5 15"/></g><g class="rep"><circle class="hole" cx="33" cy="30" r="6.5"/><path class="m" d="M36 30h-6.2m2.4-2.6L29.6 30l2.6 2.6"/></g></svg><span>${esc(t.facts[0])}</span></li>
-            <li><svg class="cti cti-chat" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H13l-5 4v-4H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><g class="typ ta"><circle class="mf0" cx="10" cy="13" r="1.5"/><circle class="mf0" cx="15" cy="13" r="1.5"/><circle class="mf0" cx="20" cy="13" r="1.5"/></g><path class="txt xa lt2" d="M8.5 11h13M8.5 15h8"/><path class="m" d="M38 24H20a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h11l5 4v-4h2a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3z"/><g class="typ tb"><circle class="mf" cx="24" cy="30.5" r="1.5"/><circle class="mf" cx="29" cy="30.5" r="1.5"/><circle class="mf" cx="34" cy="30.5" r="1.5"/></g><path class="txt xb m" d="M21.5 28.5h14M21.5 32.5h9"/></svg><span>${esc(t.facts[1])}</span></li>
+            <li><svg class="cti cti-chat" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 6h18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H13l-5 4v-4H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><g class="typ ta"><circle class="mf0" cx="10" cy="13" r="1.5"/><circle class="mf0" cx="15" cy="13" r="1.5"/><circle class="mf0" cx="20" cy="13" r="1.5"/></g><path class="txt xa lt2" d="M8.5 11h13M8.5 15h8"/><path class="m" d="M38 24H20a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h11l5 4v-4h2a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3z"/><g class="typ tb"><circle class="mf" cx="24" cy="30.5" r="1.5"/><circle class="mf" cx="29" cy="30.5" r="1.5"/><circle class="mf" cx="34" cy="30.5" r="1.5"/></g><path class="txt xb m" d="M21.5 28.5h14M21.5 32.5h9"/></svg><span>${esc(t.facts[1]).replace(/\|(.*)/, '<span class="ct-l2">$1</span>')}</span></li>
             <li><svg class="cti cti-clock" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16.5"/><path class="lt" d="M22 8.5v2.5M35.5 22H33M22 35.5V33M8.5 22H11"/><path class="hh" d="M22 22v-7.5"/><path class="mm" d="M22 22V10.5"/><path class="m ss" d="M22 25.5V9.5"/><circle class="mf" cx="22" cy="22" r="1.9"/></svg><span class="ct-time">${esc(t.timeNoJs)}</span></li>
           </ul>
         </div>
