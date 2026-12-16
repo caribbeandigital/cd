@@ -74,7 +74,7 @@ const L = {
     listLabel: 'Pulse islands', newTab: ' — Pulse website, new tab', hint: 'Hover over or tap an island on the map',
     lead: 'Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.',
     facts: ['Reply within 48 hours', 'Meet by video call or in person in Saint Barthélemy'],
-    timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: 'It’s %t in Saint\u00a0Barthélemy',
+    timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: 'It’s %t in Saint Barthélemy',
     steps: [
       ['projet', 'Your project', ['Web or mobile app', 'Internal tool for my business', 'Consulting and guidance', 'AI and automation', 'Other']],
       ['stade', 'Where are you at?', ['An idea', 'A written specification', 'An existing tool to take over or improve']],
@@ -102,6 +102,17 @@ const L = {
 };
 // Values sent to Netlify stay in French whatever the page language, so every brief reads the same.
 const VALUES = L.fr.steps.map(s => s[2]);
+
+// ---------------------------------------------------------------- noms composés
+// Jamais coupés en fin de ligne : <span class="nw">, et non U+2011, absent de certaines polices
+const nw = s => s.replace(/(Saint[- ](Barthélemy|Martin)|Basse-Terre)/g, '<span class="nw">$1</span>');
+// Texte visible seulement : ni <head>, ni attributs, ni commentaires, scripts, styles ou SVG (qui ne revient pas à la ligne)
+function keepNames(page) {
+  const at = page.indexOf('<body');
+  // Sur-titre en flex : un seul élément, sinon le nom et la suite seraient écartés
+  const body = page.slice(at).replace(/(<p class="eyebrow sg">)([^<]*Saint[- ]Barthélemy[^<]*)(<\/p>)/, '$1<span>$2</span>$3');
+  return page.slice(0, at) + body.replace(/<!--[\s\S]*?-->|<(script|style|svg)\b[\s\S]*?<\/\1>|<[^>]+>|[^<]+/g, m => m[0] === '<' ? m : nw(m));
+}
 
 // ---------------------------------------------------------------- CSS
 const [css, footCss] = readFileSync(join(here, 'v3.css'), 'utf8').replace(/\r\n/g, '\n').split('/*FOOTER*/\n');
@@ -202,7 +213,7 @@ ${field('message', '', false, '')}
 // ---------------------------------------------------------------- JS
 const jsTpl = readFileSync(join(here, 'v3.js'), 'utf8');
 const js = t => jsTpl.split('/*T*/{}').join(JSON.stringify({
-  step: t.step, pick: t.pick, time: t.time, lang: t.lang, eName: t.eName, eEmail: t.eEmail, send: t.send, sending: t.sending, recap: t.recap,
+  step: t.step, pick: t.pick, time: nw(t.time), lang: t.lang, eName: t.eName, eEmail: t.eEmail, send: t.send, sending: t.sending, recap: t.recap,
   copied: t.copied, subject: t.subject, keys: t.keys, failT: t.failT, failP: t.failP, busyT: t.busyT, busyP: t.busyP,
 }));
 
@@ -220,6 +231,7 @@ function pageEnd(page, t) {
   page = once(page, 'padding:clamp(4.2rem,9vw,7.5rem) 0 clamp(4rem,8.5vw,7rem);', 'padding:clamp(4.2rem,9vw,7.5rem) 0 clamp(4rem,9vw,7rem);', 'hero padding');
   // La bande blanche de Pulse était trop proche du blanc cassé : la section prend le fond de la page, la carte blanche s'en détache
   page = once(page, '  .pulse-section{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n', '', 'pulse band');
+  page = once(page, '  .badge .nw{white-space:nowrap}\n', '  .nw{white-space:nowrap}\n', 'nw');
   page = once(page, '<section id="contact" style="padding-top:0">', '<section id="contact" class="sec-contact">', 'contact section');
   const old = page.match(/<footer>[\s\S]*?<\/footer>/)[0];
   const logo = once(once(old.match(/    <svg [\s\S]*?<\/svg>/)[0], 'letter-spacing="3" fill="#12304f"', 'letter-spacing="3" fill="#f6f5f1"', 'ft logo'), 'letter-spacing="6.3" fill="#1795c9"', 'letter-spacing="6.3" fill="#2ad2c5"', 'ft logo')
@@ -293,8 +305,8 @@ const ENDPOINT = process.env.BRIEF_ENDPOINT || BRIEF_ENDPOINT;
 const FULL = Boolean(ENDPOINT);
 const fr = patch(readFileSync(join(repo, 'index.html'), 'utf8').replace(/\r\n/g, '\n'), L.fr, ENDPOINT, false, FULL);
 const en = patch(readFileSync(join(repo, 'en.html'), 'utf8').replace(/\r\n/g, '\n'), L.en, ENDPOINT, false, FULL);
-writeFileSync(join(out, 'index.html'), fr);
-writeFileSync(join(out, 'en.html'), en);
+writeFileSync(join(out, 'index.html'), keepNames(fr));
+writeFileSync(join(out, 'en.html'), keepNames(en));
 
 // ---------------------------------------------------------------- demo page (FR home copy, unlisted)
 if (demoFile) {
@@ -307,6 +319,6 @@ if (demoFile) {
     .replace(/<title>[^<]*<\/title>/, '<title>Aperçu interne — brief et carte</title>')
     .replace('<meta name="format-detection"', '<meta name="robots" content="noindex, nofollow, noarchive">\n<meta name="format-detection"')
     .replace('<main id="top">', `<main id="top">\n  <p style="margin:0;padding:.7rem 1rem;background:#2ad2c5;color:#071531;font:600 .85rem 'Space Grotesk',sans-serif;text-align:center">Aperçu interne · page temporaire, non référencée · <a href="#pulse" style="color:inherit">Carte</a> · <a href="#contact" style="color:inherit">Brief</a><br><span style="font-weight:500">Le brief n'envoie rien : résultat simulé · <a href="?envoi=ok#contact" style="color:inherit">envoi réussi</a> · <a href="?envoi=sature#contact" style="color:inherit">service saturé</a> · <a href="?envoi=erreur#contact" style="color:inherit">erreur</a></span></p>`);
-  writeFileSync(join(out, demoFile), demo);
+  writeFileSync(join(out, demoFile), keepNames(demo));
 }
 console.log('built', Object.keys(L).join(','), demoFile || '');

@@ -22,7 +22,7 @@
       const g = isles.get(i), li = rows.get(i), a = li.querySelector('a'), link = card.querySelector('.ic-link');
       g.classList.add('hl'); li.classList.add('hl');
       card.className = 'isl-card' + (li.classList.contains('on') ? ' on' : '');
-      card.querySelector('.ic-name').textContent = a.firstChild.textContent;
+      card.querySelector('.ic-name').replaceChildren(a.firstChild.cloneNode(true));
       card.querySelector('.ic-state').textContent = li.querySelector('.st').textContent;
       link.hidden = !a.href;
       if (a.href) { link.href = a.href; link.textContent = a.hostname; link.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"/></svg>'); }
@@ -214,7 +214,7 @@
     const T = /*T*/{}, clock = document.querySelector('.cti-clock'), hh = clock.querySelector('.hh'), mm = clock.querySelector('.mm'), ss = clock.querySelector('.ss');
     const tick = () => {
       const now = Date.now(), d = new Date(now - 4 * 36e5), h = d.getUTCHours(), m = d.getUTCMinutes(), p = n => String(n).padStart(2, '0');
-      el.textContent = T.time.replace('%t', T.lang === 'en' ? `${h % 12 || 12}:${p(m)} ${h < 12 ? 'am' : 'pm'}` : `${p(h)}:${p(m)}`);
+      el.innerHTML = T.time.replace('%t', T.lang === 'en' ? `${h % 12 || 12}:${p(m)} ${h < 12 ? 'am' : 'pm'}` : `${p(h)}:${p(m)}`);
       hh.style.transform = `rotate(${(h % 12 + m / 60) * 30}deg)`;
       mm.style.transform = `rotate(${m * 6}deg)`;
       setTimeout(tick, 60000 - now % 60000 + 50);
