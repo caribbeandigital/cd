@@ -33,7 +33,7 @@ const L = {
     listLabel: 'Îles Pulse', newTab: ' — site Pulse, nouvel onglet', hint: 'Survolez ou touchez une île sur la carte',
     lead: 'Un projet ? Quatre questions rapides, puis vos coordonnées : votre demande nous arrive déjà structurée. Partenariats, presse ou simple curiosité : écrivez-nous directement.',
     facts: ['Réponse sous 48\u00a0h', 'Échange en visio |ou sur place'],
-    timeNoJs: 'Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année', time: '%t à Saint-Barthélemy',
+    timeNoJs: 'Saint-Barthélemy vit à l’heure de l’Atlantique (UTC−4), toute l’année', time: '%t à Saint-Barth',
     steps: [
       ['projet', 'Votre projet', ['Application web ou mobile', 'Outil interne pour mon entreprise', 'Conseil et accompagnement', 'IA et automatisation', 'Autre']],
       ['stade', 'Où en êtes-vous ?', ['Une idée', 'Un cahier des charges', 'Un outil existant à reprendre ou à améliorer']],
@@ -74,7 +74,7 @@ const L = {
     listLabel: 'Pulse islands', newTab: ' — Pulse website, new tab', hint: 'Hover over or tap an island on the map',
     lead: 'Got a project? Four quick questions, then your details: your request reaches us already structured. Partnerships, press or plain curiosity: write to us directly.',
     facts: ['Reply within 48 hours', 'Video call or in person'],
-    timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: '%t in Saint Barthélemy',
+    timeNoJs: 'Saint Barthélemy runs on Atlantic time (UTC−4) all year round', time: '%t in St Barts',
     steps: [
       ['projet', 'Your project', ['Web or mobile app', 'Internal tool for my business', 'Consulting and guidance', 'AI and automation', 'Other']],
       ['stade', 'Where are you at?', ['An idea', 'A written specification', 'An existing tool to take over or improve']],
@@ -105,7 +105,7 @@ const VALUES = L.fr.steps.map(s => s[2]);
 
 // ---------------------------------------------------------------- noms composés
 // Jamais coupés en fin de ligne : <span class="nw">, et non U+2011, absent de certaines polices
-const nw = s => s.replace(/(Saint[- ](?:Barthélemy|Martin)|Basse-Terre|[Éé]crivez-nous)/g, '<span class="nw">$1</span>');
+const nw = s => s.replace(/(Saint[- ](?:Barthélemy|Barth|Martin)|St Barts|Basse-Terre|[Éé]crivez-nous)/g, '<span class="nw">$1</span>');
 // Texte visible seulement : ni <head>, ni attributs, ni commentaires, scripts, styles ou SVG (qui ne revient pas à la ligne)
 function keepNames(page) {
   const at = page.indexOf('<body');
