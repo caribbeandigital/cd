@@ -495,6 +495,11 @@
   }
 
   /* Footer */
+  /* Badge Google Play : fichier officiel tel quel, 44 px visibles (minimum 28), dégagement d'au moins un quart de la hauteur */
+  .pc-store{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.1rem;margin-top:1.4rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem}
+  .gp{--h:44px;display:block;flex:none;width:calc(var(--h) * 3.36);height:var(--h);border-radius:calc(var(--h) * .12)}
+  .gp img{display:block;max-width:none;width:calc(var(--h) * var(--w));height:auto;margin:calc(var(--h) * var(--y)) 0 0 calc(var(--h) * var(--x))}
+  .gp:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
   /* Un seul écart entre sections : quand la suivante a le même fond, seule sa marge du haut compte */
   #societe,#services,#pulse,#approche{padding-bottom:0}
   .sec-contact{padding-bottom:clamp(2rem,4vw,3rem)}
@@ -505,6 +510,7 @@
   .ft-nav a{display:inline-block;padding:.3rem 0;font-size:.92rem;color:#e6edf6;text-decoration:none}
   .ft-nav a:hover{color:var(--mint)}
   .foot .legal{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:1.4rem;font-size:.8rem;color:#aabdd6;line-height:1.9;font-weight:300}
+  .foot .ft-tm{display:block}
   .foot .legal a{color:#e6edf6;white-space:nowrap}
   .foot a:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:3px}
   @media (max-width:640px){
@@ -836,6 +842,7 @@
           <span class="pc-sep" aria-hidden="true">·</span>
           <a class="pc-cta" href="https://pulse-sxm.com" target="_blank" rel="noopener" aria-label="Découvrir Pulse Saint-Martin (pulse-sxm.com)"><span class="nw">Saint-Martin</span> <svg class="arr arr-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         </div>
+        <div class="pc-store"><span>Pulse <span class="nw">Saint-Barthélemy</span> sur Android</span><a class="gp" href="https://play.google.com/store/apps/details?id=fr.caribbeandigital.pulse.sbh" target="_blank" rel="noopener" aria-label="Disponible sur Google Play — Pulse Saint-Barthélemy sur Android (nouvel onglet)"><img src="badge-google-play-fr.png" alt="" width="646" height="250" loading="lazy" style="--w:3.3646;--x:0;--y:-0.151"></a></div>
       </div>
 
       <div class="deploy-panel reveal">
@@ -1077,6 +1084,7 @@
       © 2026 Caribbean Digital · 97133 <span class="nw">Saint-Barthélemy</span> · RCS <span class="nw">Basse-Terre</span> 107&nbsp;208&nbsp;373 ·
       <a href="mailto:contact@caribbean-digital.fr">contact@caribbean-digital.fr</a> ·
       <a href="mentions-legales.html">Mentions légales</a>
+      <span class="ft-tm">Google Play est une marque de Google LLC.</span>
     </p>
   </div>
 </footer>

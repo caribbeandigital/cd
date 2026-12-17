@@ -199,6 +199,11 @@
     .bf-js .bf-step:last-of-type .bf-nav{flex-direction:column-reverse;align-items:stretch}
   }
 /*FOOTER*/
+  /* Badge Google Play : fichier officiel tel quel, 44 px visibles (minimum 28), dégagement d'au moins un quart de la hauteur */
+  .pc-store{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.1rem;margin-top:1.4rem;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.95rem}
+  .gp{--h:44px;display:block;flex:none;width:calc(var(--h) * 3.36);height:var(--h);border-radius:calc(var(--h) * .12)}
+  .gp img{display:block;max-width:none;width:calc(var(--h) * var(--w));height:auto;margin:calc(var(--h) * var(--y)) 0 0 calc(var(--h) * var(--x))}
+  .gp:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
   /* Un seul écart entre sections : quand la suivante a le même fond, seule sa marge du haut compte */
   #societe,#services,#pulse,#approche{padding-bottom:0}
   .sec-contact{padding-bottom:clamp(2rem,4vw,3rem)}
@@ -209,6 +214,7 @@
   .ft-nav a{display:inline-block;padding:.3rem 0;font-size:.92rem;color:#e6edf6;text-decoration:none}
   .ft-nav a:hover{color:var(--mint)}
   .foot .legal{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:1.4rem;font-size:.8rem;color:#aabdd6;line-height:1.9;font-weight:300}
+  .foot .ft-tm{display:block}
   .foot .legal a{color:#e6edf6;white-space:nowrap}
   .foot a:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:3px}
   @media (max-width:640px){

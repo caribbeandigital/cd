@@ -21,6 +21,7 @@ const L = {
     og: 'og-image-fr.png',
     h1Old: 'pensé depuis les îles.', h1New: 'pensé depuis les&nbsp;îles.',
     ftNav: 'Sections du site', ftLinks: [['societe', 'La société'], ['services', 'Expertises'], ['pulse', 'Pulse'], ['approche', 'Notre approche'], ['contact', 'Contact']],
+    gpAlt: 'Disponible sur Google Play', gpOn: 'Pulse Saint-Barthélemy sur Android', gpTm: 'Google Play est une marque de Google LLC.',
     ftPulse: 'Sites Pulse', ftPulseLinks: [['https://pulse-sxm.com', 'Pulse Saint-Martin'], ['https://pulse-sbh.com', 'Pulse Saint-Barthélemy']], ftTab: ' (nouvel onglet)',
     dataOld: "Les données sont hébergées dans l'Union européenne et ne sont ni vendues ni cédées.",
     dataNew: "Vos données ne sont ni vendues ni cédées, et nous ne collectons que le strict nécessaire.",
@@ -62,6 +63,7 @@ const L = {
     og: 'og-image-en.png',
     h1Old: 'designed from the islands.', h1New: 'designed from the&nbsp;islands.',
     ftNav: 'Site sections', ftLinks: [['societe', 'Company'], ['services', 'What we do'], ['pulse', 'Pulse'], ['approche', 'Our approach'], ['contact', 'Contact']],
+    gpAlt: 'Get it on Google Play', gpOn: 'Pulse Saint Barthélemy on Android', gpTm: 'Google Play is a trademark of Google LLC.',
     ftPulse: 'Pulse websites', ftPulseLinks: [['https://pulse-sxm.com', 'Pulse Saint Martin'], ['https://pulse-sbh.com', 'Pulse Saint Barthélemy']], ftTab: ' (new tab)',
     dataOld: 'Data is hosted in the European Union and is never sold or shared.',
     dataNew: 'Your data is never sold or shared, and we only collect what we need.',
@@ -116,6 +118,15 @@ function keepNames(page) {
 
 // ---------------------------------------------------------------- CSS
 const [css, footCss] = readFileSync(join(here, 'v3.css'), 'utf8').replace(/\r\n/g, '\n').split('/*FOOTER*/\n');
+
+// ---------------------------------------------------------------- badge Google Play
+// Fichiers officiels de Google, non modifiés. Leurs marges transparentes diffèrent : [largeur, x, y] rapportés à la hauteur visible du badge.
+const PLAY = 'https://play.google.com/store/apps/details?id=fr.caribbeandigital.pulse.sbh';
+const GP = { fr: [646 / 192, 0, -29 / 192], en: [646 / 168, -41 / 168, -41 / 168] };
+const gpBadge = (t, cls = '', attrs = '') => {
+  const [w, x, y] = GP[t.lang].map(n => +n.toFixed(4));
+  return `<a class="gp${cls}" href="${PLAY}" target="_blank" rel="noopener" aria-label="${esc(`${t.gpAlt} — ${t.gpOn}${t.ftTab}`)}"${attrs}><img src="badge-google-play-${t.lang}.png" alt="" width="646" height="250" loading="lazy" style="--w:${w};--x:${x};--y:${y}"></a>`;
+};
 
 // ---------------------------------------------------------------- map markup
 // Background waves: positions from waves.json (drift zones clear of islands, labels and route), two sizes.
@@ -232,11 +243,13 @@ function pageEnd(page, t) {
   // La bande blanche de Pulse était trop proche du blanc cassé : la section prend le fond de la page, la carte blanche s'en détache
   page = once(page, '  .pulse-section{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}\n', '', 'pulse band');
   page = once(page, '  .badge .nw{white-space:nowrap}\n', '  .nw{white-space:nowrap}\n', 'nw');
+  // Badge Google Play de Pulse Saint-Barthélemy, sous les liens de la carte Pulse
+  page = once(page, '        </div>\n      </div>\n\n      <div class="deploy-panel reveal">', `        </div>\n        <div class="pc-store"><span>${esc(t.gpOn)}</span>${gpBadge(t)}</div>\n      </div>\n\n      <div class="deploy-panel reveal">`, 'google play');
   page = once(page, '<section id="contact" style="padding-top:0">', '<section id="contact" class="sec-contact">', 'contact section');
   const old = page.match(/<footer>[\s\S]*?<\/footer>/)[0];
   const logo = once(once(old.match(/    <svg [\s\S]*?<\/svg>/)[0], 'letter-spacing="3" fill="#12304f"', 'letter-spacing="3" fill="#f6f5f1"', 'ft logo'), 'letter-spacing="6.3" fill="#1795c9"', 'letter-spacing="6.3" fill="#2ad2c5"', 'ft logo')
     .split('stroke="#1795c9"').join('stroke="#2ad2c5"');
-  const legal = old.match(/    <p class="legal">[\s\S]*?<\/p>/)[0];
+  const legal = old.match(/    <p class="legal">[\s\S]*?<\/p>/)[0].replace('    </p>', `      <span class="ft-tm">${esc(t.gpTm)}</span>\n    </p>`);
   return once(page, old, `<footer>
   <div class="wrap foot">
 ${logo}
